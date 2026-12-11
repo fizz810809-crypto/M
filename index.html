@@ -101,7 +101,7 @@
     .marquee-track {
       display: inline-block;
       white-space: nowrap;
-      animation: marquee 28s linear infinite;
+      animation: marquee 30s linear infinite;
     }
     .marquee-track:hover {
       animation-play-state: paused;
@@ -117,7 +117,7 @@
     <!-- Top Marquee -->
     <div id="marquee-bar" class="w-full overflow-hidden py-1.5 px-3 text-xs border-b" style="border-color: var(--border-color); background-color: var(--bg-card);">
       <div class="marquee-track accent-text">
-        ❄️ 第一卷・射鳥前傳：牛家村風雪驚變 ➔ 🦅 第二卷・射鳥正傳：嘉興醉仙樓與江南論劍 ➔ ⚔️ 第三卷・射鳥後傳：終南山古墓與襄陽決戰 ✦ 前事因果將改變各地區觸發劇情 ✦ 🎁 兌換碼「123456」無限真氣
+        🏙️ 自由遊歷臨安、牛家村、嘉興、太湖、終南山與襄陽 ✦ 接取城鎮委託與自創奇遇，逐步結識郭靖、黃蓉、丘處機、洪七公、楊過與小龍女 ✦ 信任值、俠義與惡值將改變對話與任務觸發 ✦ 🎁 兌換碼「123456」無限真氣
       </div>
     </div>
 
@@ -148,19 +148,17 @@
         <div class="text-center mb-5">
           <div class="text-xs tracking-widest uppercase muted-text mb-1">第 1 步 / 共 1 步・踏入江湖</div>
           <h1 class="text-2xl font-bold accent-text mb-2">建立名號</h1>
-          <p class="text-xs muted-text">依時間順序從「前傳 ➔ 正傳 ➔ 後傳」親歷射鳥江湖。你在各地區的抉擇都會留下因果，改變當下走向與未來重訪時觸發的劇情。</p>
+          <p class="text-xs muted-text">從臨安市井啟程，自由穿梭各城鎮接取委託、探索自創奇遇。隨著時間推進與聲望累積，你將自然遇見江湖群雄並影響他們的命運。</p>
         </div>
 
         <div class="space-y-4">
-          <!-- Timeline Info -->
           <div class="elevated-surface rounded-xl p-3 text-xs space-y-1">
-            <div class="font-bold accent-text">⏳ 順序時間線：第一卷・射鳥前傳起手</div>
+            <div class="font-bold accent-text">🗺️ 開放式城鎮探索 × 漸進因果</div>
             <div class="muted-text leading-relaxed">
-              從臨安牛家村風雪夜出發，歷經塞外大漠、嘉興江南、東海桃花島，直到終南山古墓與襄陽決戰。每一步只聚焦當下抉擇，時間隨章節自然推進。
+              不強迫推主線！你的<strong>信任值、俠義值、惡值</strong>與過往經歷，會決定重逢時對方是否信任你、回答你的問題或託付秘密任務。
             </div>
           </div>
 
-          <!-- Gender -->
           <div>
             <label class="block text-xs font-medium muted-text mb-1.5">身分</label>
             <div class="grid grid-cols-2 gap-2.5">
@@ -169,7 +167,6 @@
             </div>
           </div>
 
-          <!-- Name -->
           <div>
             <label class="block text-xs font-medium muted-text mb-1.5">名號</label>
             <div class="flex gap-2">
@@ -178,10 +175,9 @@
             </div>
           </div>
 
-          <!-- Innate Stats -->
           <div class="elevated-surface rounded-xl p-3.5">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-medium muted-text">天資底牌（影響當下交鋒與支線判定）</span>
+              <span class="text-xs font-medium muted-text">天資底牌（影響當下處置與悟性參悟上限）</span>
               <button type="button" id="btn-reroll-stats" class="text-xs accent-text hover:underline cursor-pointer">🎲 重擲天資</button>
             </div>
             <div class="grid grid-cols-4 gap-2 text-center">
@@ -204,10 +200,9 @@
             </div>
           </div>
 
-          <!-- Origin -->
           <div>
             <label class="block text-xs font-medium muted-text mb-1.5">命格與身世（選填）</label>
-            <textarea id="input-origin" rows="2" maxlength="120" class="w-full px-3.5 py-2 rounded-xl text-xs elevated-surface focus:outline-none resize-none" style="color: var(--text-main);" placeholder="例：牛家村過客，懷中藏著半截斷劍…"></textarea>
+            <textarea id="input-origin" rows="2" maxlength="120" class="w-full px-3.5 py-2 rounded-xl text-xs elevated-surface focus:outline-none resize-none" style="color: var(--text-main);" placeholder="例：臨安藥鋪學徒，因緣際會學會幾手粗淺拳腳…"></textarea>
           </div>
 
           <button type="button" id="btn-enter-jianghu" class="w-full py-3 rounded-xl font-bold text-sm accent-bg hover:opacity-90 transition cursor-pointer shadow-lg">
@@ -218,28 +213,28 @@
 
       <!-- SCREEN 2: 江湖主介面 -->
       <section id="screen-play" class="hidden flex-1 flex flex-col gap-3">
-        <!-- Era & Growth Status Strip -->
+        <!-- Status Strip -->
         <div class="card-surface rounded-xl px-3.5 py-2.5 space-y-2 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span id="play-char-title" class="font-bold accent-text">俠士・沈硯</span>
-              <span id="play-era-badge" class="px-2 py-0.5 rounded-full text-[11px] accent-soft-bg">第一卷・前傳</span>
-              <span id="play-location" class="muted-text">📍 牛家村・曲三酒館</span>
+              <span id="play-era-badge" class="px-2 py-0.5 rounded-full text-[11px] accent-soft-bg">江湖初年</span>
+              <span id="play-location" class="muted-text">📍 臨安城・南街茶肆</span>
             </div>
             <div class="flex items-center gap-3 muted-text">
               <span>氣血：<strong id="play-hp" style="color: var(--text-main);">100/100</strong></span>
               <span>銀兩：<strong id="play-silver" class="accent-text">15 兩</strong></span>
             </div>
           </div>
-          <!-- RPG Growth Metrics -->
+          <!-- RPG Growth & Morality Metrics -->
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t text-[11px] muted-text" style="border-color: var(--border-color);">
             <div class="flex flex-wrap items-center gap-3">
               <span>境界：<strong id="play-realm" class="accent-text">初入江湖</strong></span>
               <span>修為：<strong id="play-power" style="color: var(--text-main);">10</strong></span>
-              <span>俠義：<strong id="play-karma" style="color: var(--text-main);">0</strong></span>
-              <span>軍功：<strong id="play-merit" style="color: var(--text-main);">0</strong></span>
+              <span>俠義：<strong id="play-karma" class="text-emerald-400">0</strong></span>
+              <span>惡值：<strong id="play-infamy" class="text-rose-400">0</strong></span>
             </div>
-            <button type="button" id="btn-advance-era" class="hidden px-2 py-0.5 rounded-md accent-soft-bg text-[11px] cursor-pointer" title="本時代主要事件已備齊，可選擇推進歲月">⏳ 歲月流轉・步入下一卷</button>
+            <button type="button" id="btn-advance-era" class="hidden px-2 py-0.5 rounded-md accent-soft-bg text-[11px] cursor-pointer">⏳ 歲月流轉</button>
           </div>
         </div>
 
@@ -260,22 +255,19 @@
               <button type="button" data-action-tab="typing" class="action-tab px-3 py-1 rounded-lg text-xs font-medium btn-choice cursor-pointer">⌨️ 打字 <span class="opacity-70">(2氣)</span></button>
               <button type="button" data-action-tab="intent" class="action-tab px-3 py-1 rounded-lg text-xs font-medium btn-choice cursor-pointer">🔮 意念 <span id="intent-cost-label" class="opacity-70">(新手免費)</span></button>
             </div>
-            <button type="button" id="btn-open-map" class="px-2.5 py-1 rounded-lg text-xs font-medium accent-soft-bg cursor-pointer">🗺️ 地區移動</button>
+            <button type="button" id="btn-open-map" class="px-2.5 py-1 rounded-lg text-xs font-medium accent-soft-bg cursor-pointer">🗺️ 城鎮移動</button>
           </div>
 
-          <!-- Tab 1: Immediate Scene Choices -->
           <div id="panel-choices" class="space-y-2"></div>
 
-          <!-- Tab 2: Free Typing -->
           <div id="panel-typing" class="hidden space-y-2">
             <p class="text-[11px] muted-text">⚔️ 針對眼前處境輸入你的行動（最多 40 字，消耗 2 點真氣）。</p>
             <div class="flex gap-2">
-              <input id="input-typing" type="text" maxlength="40" class="flex-1 px-3 py-2 rounded-xl text-sm elevated-surface focus:outline-none" style="color: var(--text-main);" placeholder="例：我低聲詢問丘處機暗號的含義…" />
+              <input id="input-typing" type="text" maxlength="40" class="flex-1 px-3 py-2 rounded-xl text-sm elevated-surface focus:outline-none" style="color: var(--text-main);" placeholder="例：我請掌櫃打聽城外最近有什麼異動…" />
               <button type="button" id="btn-submit-typing" class="px-4 py-2 rounded-xl text-xs font-bold accent-bg cursor-pointer whitespace-nowrap">行動</button>
             </div>
           </div>
 
-          <!-- Tab 3: Intent Rewrite -->
           <div id="panel-intent" class="hidden space-y-2">
             <p class="text-[11px] muted-text">🔮 揮灑神念，扭轉眼前局勢（新手前 3 手免費，之後每次 3 點真氣）。</p>
             <textarea id="input-intent" rows="2" maxlength="200" class="w-full px-3 py-2 rounded-xl text-xs elevated-surface focus:outline-none resize-none" style="color: var(--text-main);" placeholder="說出你想在這一刻扭轉的事…"></textarea>
@@ -300,7 +292,7 @@
             <button type="button" data-drawer="status" class="drawer-btn px-2.5 py-1.5 rounded-lg text-xs btn-choice cursor-pointer">📊 成長</button>
             <button type="button" data-drawer="bag" class="drawer-btn px-2.5 py-1.5 rounded-lg text-xs btn-choice cursor-pointer">🎒 背包</button>
             <button type="button" data-drawer="skills" class="drawer-btn px-2.5 py-1.5 rounded-lg text-xs btn-choice cursor-pointer">🥋 技能</button>
-            <button type="button" data-drawer="npcs" class="drawer-btn px-2.5 py-1.5 rounded-lg text-xs btn-choice cursor-pointer">👥 角色</button>
+            <button type="button" data-drawer="npcs" class="drawer-btn px-2.5 py-1.5 rounded-lg text-xs btn-choice cursor-pointer">👥 人物信任</button>
             <button type="button" data-drawer="events" class="drawer-btn px-2.5 py-1.5 rounded-lg text-xs btn-choice cursor-pointer">📖 因果</button>
             <button type="button" id="btn-open-redeem-quick" class="ml-auto px-2.5 py-1.5 rounded-lg text-xs accent-soft-bg cursor-pointer">🎁 兌換碼</button>
           </div>
@@ -309,15 +301,15 @@
     </main>
   </div>
 
-  <!-- MODAL: 🗺️ 地區輿圖（依時間線解鎖地區，並依過去因果動態觸發劇情） -->
+  <!-- MODAL: 🗺️ 城鎮輿圖 -->
   <div id="modal-map" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="card-surface rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl max-h-[84vh] flex flex-col">
       <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold accent-text">🗺️ 江湖輿圖・地區前往</h2>
+        <h2 class="text-lg font-bold accent-text">🗺️ 江湖輿圖・城鎮移動</h2>
         <button type="button" class="close-modal text-lg muted-text hover:opacity-80 cursor-pointer" data-target="modal-map">✕</button>
       </div>
       <p class="text-[11px] muted-text">
-        不同時代會開放對應地區；你過去完成的事件與選擇，會直接改變現在踏入該地區時觸發的劇情！（移動消耗 1 點真氣）
+        在各地城鎮遊歷會觸發當地的自創委託與偶遇；隨著你的<strong>俠義、惡值與人物信任值</strong>累積，將自然銜接出更深層的江湖故事！（移動消耗 1 點真氣）
       </p>
       <div id="map-regions-list" class="flex-1 overflow-y-auto space-y-2.5"></div>
       <div id="map-era-advance-box" class="hidden pt-2 border-t" style="border-color: var(--border-color);">
@@ -410,7 +402,7 @@
       <div class="elevated-surface rounded-xl p-3.5 space-y-2">
         <div class="text-xs font-bold accent-text">🧠 進階：自備 AI 金鑰推演（選填）</div>
         <p class="text-[11px] muted-text">
-          填入你自己的 Gemini API Key 後，打字與意念會讀取你當前的時代、地區與過往因果標記來即時推演。
+          填入你自己的 Gemini API Key 後，打字與意念會讀取你當前的城鎮、信任值、俠義與惡值來即時生成合乎邏輯的自創劇情。
         </p>
         <input id="input-api-key" type="password" class="w-full px-3 py-2 rounded-lg text-xs card-surface focus:outline-none" style="color: var(--text-main);" placeholder="貼上 Gemini API Key（留空則使用內建劇本）" />
         <button type="button" id="btn-save-api-key" class="w-full py-1.5 rounded-lg text-xs font-medium accent-soft-bg cursor-pointer">儲存金鑰設定</button>
@@ -448,30 +440,27 @@
       const RANDOM_NAMES = ['沈硯', '林清晏', '顧長卿', '陸離', '蘇晚晴', '葉孤鴻', '謝無咎', '楚千秋', '江晚吟', '蕭寒'];
 
       const ERAS = {
-        1: { name: '第一卷・射鳥前傳', subtitle: '牛家村風雪夜與塞外大漠', nextLabel: '⏳ 歲月流轉（十八年之約將屆 ➔ 步入第二卷・正傳）' },
-        2: { name: '第二卷・射鳥正傳', subtitle: '嘉興醉仙樓、桃花島與煙雨樓', nextLabel: '⏳ 歲月流轉（十餘載春秋逝去 ➔ 步入第三卷・後傳）' },
-        3: { name: '第三卷・射鳥後傳', subtitle: '終南山古墓、劍塚、絕情谷與襄陽決戰', nextLabel: '' }
+        1: { name: '江湖初年（前傳時期）', nextLabel: '⏳ 歲月流轉（十餘載過去 ➔ 江南風起）' },
+        2: { name: '江南風起（正傳時期）', nextLabel: '⏳ 歲月流轉（又十餘載 ➔ 終南與襄陽）' },
+        3: { name: '風雲再起（後傳時期）', nextLabel: '' }
       };
 
-      // 各地區定義（依時代解鎖，且抵達時動態檢查 state.flags 觸發不同劇情）
       const REGIONS = [
-        // 第一卷：前傳地區
-        { id: 'niujia_tavern', era: 1, name: '臨安・牛家村曲三酒館', desc: '風雪夜中的偏僻小酒館，牆上似乎藏著古怪刻痕。' },
-        { id: 'niujia_pine', era: 1, name: '牛家村・雪夜松林', desc: '通往官道的小徑，金國親兵與全真道士曾在此交鋒。' },
-        { id: 'huashan_first', era: 1, name: '華山・初論劍石坪', desc: '昔年王重陽與四絕爭鋒之處，猶存前輩劍意。' },
-        { id: 'desert_cliff', era: 1, name: '塞外大漠・黑風崖', desc: '朔風呼嘯的邊塞荒崖，少年郭靖常在此苦練武藝。' },
-        // 第二卷：正傳地區（前傳地區部分仍可重訪並產生新變化）
-        { id: 'niujia_tavern', era: 2, name: '臨安・牛家村舊址（重訪）', desc: '十餘年後的殘破酒館，舊人已散，昔日所為將在此結出因果。' },
-        { id: 'jiaxing_inn', era: 2, name: '嘉興・醉仙樓', desc: '江南名樓，十八年之約的群雄聚首之地。' },
-        { id: 'jiaxing_temple', era: 2, name: '嘉興・城西破廟', desc: '飄著叫化雞香氣的殘破古廟，九指神丐常在此落腳。' },
-        { id: 'peach_island', era: 2, name: '東海・桃花島試劍亭', desc: '五行八卦桃花林深處，東邪黃藥師隱居之地。' },
-        { id: 'yanyu_tower', era: 2, name: '嘉興・煙雨樓', desc: '湖心名樓，五絕高手與江湖恩怨的風暴中心。' },
-        // 第三卷：後傳地區
-        { id: 'zhongnan_gumu', era: 3, name: '終南山・重陽宮與活死人墓', desc: '古墓石門深鎖，楊過與小龍女在此相依為命。' },
-        { id: 'sword_tomb', era: 3, name: '深谷・獨孤劍塚', desc: '山洪奔騰，神雕相伴，藏著重劍無鋒的無上劍理。' },
-        { id: 'broken_cliff', era: 3, name: '絕情谷・斷腸崖', desc: '雲海翻湧的懸崖，刻著十六年之約的字跡。' },
-        { id: 'xiangyang_gate', era: 3, name: '襄陽城・北門城樓', desc: '蒙古十萬鐵騎壓境，郭靖、黃蓉與群雄浴血守城。' },
-        { id: 'huashan_final', era: 3, name: '華山之巔・第三次論劍', desc: '歷經三代江湖後的最終論劍之地（可在此結算結局）。' }
+        // 時代 1：臨安與周邊
+        { id: 'linan_market', era: 1, name: '臨安城・南街茶肆', desc: '商旅往來、三教九流匯聚之地，常有跑腿護鏢或打聽風聲的委託。' },
+        { id: 'niujia_village', era: 1, name: '臨安郊外・牛家村', desc: '僻靜村落，村口曲三開著一間不起眼的小酒館。' },
+        { id: 'pine_road', era: 1, name: '城北・松林官道', desc: '通往北方山嶺的林道，近日傳聞有黑衣武士與山賊出沒。' },
+        { id: 'desert_town', era: 1, name: '塞外・邊城營地', desc: '風沙漫天的邊塞小鎮，牧民與中原商隊在此交易皮毛藥材。' },
+        // 時代 2：江南與桃花島
+        { id: 'linan_market', era: 2, name: '臨安城・南街茶肆（多年後）', desc: '繁華依舊，但當年茶肆掌櫃與老主顧已換了一批面孔。' },
+        { id: 'jiaxing_street', era: 2, name: '嘉興城・青石長街', desc: '江南水鄉重鎮，酒樓與當鋪林立，最近湧入不少佩劍江湖客。' },
+        { id: 'jiaxing_temple', era: 2, name: '嘉興・城西古廟', desc: '香火零落的破廟，偶爾會有丐幫弟子與怪客在此落腳。' },
+        { id: 'taihu_ferry', era: 2, name: '太湖・漁村渡口', desc: '煙波浩渺的湖畔碼頭，傳聞有漁船能通往東海秘島。' },
+        // 時代 3：終南山與襄陽
+        { id: 'zhongnan_inn', era: 3, name: '終南山腳・山道茶寮', desc: '全真教山門必經之地，常有採藥人與各派弟子歇腳。' },
+        { id: 'xiangyang_south', era: 3, name: '襄陽城・南門貨棧', desc: '大宋邊防重鎮，街上軍士巡邏頻繁，商旅與義士雲集。' },
+        { id: 'broken_cliff', era: 3, name: '深谷・斷腸崖畔', desc: '人跡罕至的雲海山谷，採藥人傳說谷底有奇珍玉蜂。' },
+        { id: 'huashan_peak', era: 3, name: '華山之巔・松風亭', desc: '五嶽奇險之首，歷來為武林高手論劍印證之所。' }
       ];
 
       function computeRealm(power) {
@@ -482,17 +471,13 @@
         return '初入江湖';
       }
 
-      // 依悟性高低決定單處參悟可觸發次數（最低 2 次，最高封頂 5 次）
       function getIntTrainCap(intVal) {
         return Math.min(5, Math.max(2, (intVal || 1) + 1));
       }
 
       function getTodayKey() {
         const d = new Date();
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        return `${y}-${m}-${day}`;
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
 
       function getChoiceLimitInfo(c, s) {
@@ -511,333 +496,334 @@
         return null;
       }
 
+      function getTrust(s, npcName) {
+        return (s.npcTrust && s.npcTrust[npcName]) || 0;
+      }
+
       function evaluateEnding(s) {
-        if (s.flags.includes('took_jiuyin_evil') && s.karma < 0) {
+        if (s.infamy >= 25 && s.infamy > s.karma) {
           return {
-            title: '🌑 結局一：【西域魔尊・逆經獨步】',
-            summary: `你從前傳起便暗中修習逆行九陰，行事亦正亦邪，連歐陽鋒都對你忌憚三分。華山絕頂之上無人敢輕言勝你，唯獨昔日故人望著你的背影輕輕一嘆。`
+            title: '🌑 結局一：【江湖梟雄・亦正亦邪】',
+            summary: `你一路行事狠辣果決，惡名與實力齊漲（惡值 ${s.infamy}、修為 ${s.power}）。無論正邪兩道見了你都要退讓三分，連昔日故人也只能與你保持距離。`
           };
         }
-        if (s.merit >= 25 && s.power >= 85 && s.karma >= 25) {
+        if (s.karma >= 35 && s.power >= 80 && getTrust(s, '郭靖') >= 10) {
           return {
-            title: '🏆 結局二：【華山絕頂・一代宗師】',
-            summary: `你依序走過前傳風雪、正傳江南與後傳襄陽血戰，武學修為已臻「${computeRealm(s.power)}」。第三次華山論劍時，黃藥師、楊過與郭靖一致推舉你為新一代武林泰斗！`
+            title: '🏆 結局二：【俠之大者・名動華山】',
+            summary: `你從臨安市井一步步累積信義與武學，與郭靖、黃蓉等人結下深厚信任，在襄陽與華山之巔留下傳世佳話，被群雄共推為一代宗師。`
           };
         }
-        if (s.merit >= 18 && s.karma >= 15) {
+        if (getTrust(s, '楊過') >= 8 || getTrust(s, '黃蓉') >= 10 || s.flags.includes('peach_secret')) {
           return {
-            title: '🛡️ 結局三：【襄陽柱石・忠義千秋】',
-            summary: `你將半生心血奉獻於襄陽城防，與郭靖、黃蓉並肩抵禦蒙古鐵騎，救下無數百姓。『俠之大者』四字已深深烙印在天下人心。`
-          };
-        }
-        if (s.flags.includes('peach_secret') || s.flags.includes('gumu_friend')) {
-          return {
-            title: '🌸 結局四：【桃花古墓・逍遙散人】',
-            summary: `你避開了權謀與名利漩渦，在桃花島奇門與終南山古墓劍意之間尋得大道，從此泛舟江南煙雨，笑看江湖起落。`
+            title: '🌸 結局三：【知己相伴・逍遙江湖】',
+            summary: `比起天下第一的虛名，你更珍惜一路結識的知己情誼。戰火平息後，你與故人相約泛舟江南，過著快意瀟灑的江湖歲月。`
           };
         }
         return {
-          title: '🍃 結局五：【浪跡天涯・布衣俠影】',
-          summary: `你親歷了射鳥三代江湖的悲歡離合，在每一個路口做下無愧本心的選擇。最終你收起長劍，留下一段無名傳說，踏入茫茫煙塵之中。`
+          title: '🍃 結局四：【市井奇俠・風塵過客】',
+          summary: `你沒有強求驚天動地的大業，而是在各地城鎮接下無數委託、見證時代更迭。茶樓說書人口中，偶爾還會提起你當年留下的幾段俠蹤。`
         };
       }
 
-      // ===== 地區動態劇情解析器（核心：根據時代 + 過往旗標決定該地區現在觸發什麼內容） =====
+      // ===== 地區事件與自創任務/人物銜接解析器 =====
       function resolveLocationScene(locId, s) {
         const has = (f) => s.flags.includes(f);
+        const trustQiu = getTrust(s, '丘處機');
+        const trustQu = getTrust(s, '曲三');
+        const trustGuo = getTrust(s, '郭靖');
+        const trustHuang = getTrust(s, '黃蓉');
+        const trustHong = getTrust(s, '洪七公');
+        const trustYang = getTrust(s, '楊過');
 
-        if (locId === 'niujia_tavern') {
+        // 1. 臨安城・南街茶肆
+        if (locId === 'linan_market') {
           if (s.eraNum === 1) {
-            if (!has('visited_tavern_1')) {
+            if (!has('linan_herb_done') && !has('linan_extort_done')) {
               return {
-                locName: '臨安・牛家村曲三酒館',
-                text: `歲末大雪紛飛，你推開曲三酒館的木門避寒。爐火旁坐著全真教道士「丘處機」，桌上擺著兩碗熱酒與一柄長劍；櫃檯後的跛腳掌櫃「曲三」低頭擦著酒杯，目光卻不時飄向牆上一幅殘缺的星象刻痕。\n\n門外忽然傳來馬蹄踏雪聲與鐵甲輕響，似乎有金國王府高手正朝酒館逼近！`,
+                locName: '臨安城・南街茶肆',
+                text: `臨安南街人聲鼎沸，茶肆旁的張貼欄掛著幾張墨跡未乾的市井告示。藥鋪林掌櫃正焦急地四處張望，說城外採藥的夥計被幾個地痞攔在巷口；隔壁桌一名身穿灰袍的鏢師則低聲抱怨，最近城郊官道不太平。\n\n你手頭只有 ${s.silver} 兩碎銀，該先從哪件事做起？`,
                 choices: [
-                  { text: '低聲提醒丘處機門外有追兵，準備並肩迎敵', next: 'scene_tavern_alert', flag: 'visited_tavern_1', karmaDelta: 6 },
-                  { text: '趁眾人注意門口時，走近櫃檯細看曲三身後的牆面暗號', next: 'scene_tavern_wall', flag: 'visited_tavern_1', powerDelta: 4 },
-                  { text: '不動聲色坐到角落點一壺熱酒，先聽丘處機與曲三交談', next: 'scene_tavern_listen', flag: 'visited_tavern_1', silverDelta: -2 },
-                  { text: '起身替酒館後門的兩名孕婦家眷拉開門閂，準備掩護撤離', next: 'scene_tavern_escort', flag: 'visited_tavern_1', karmaDelta: 10 }
+                  { text: '【自創委託】替林掌櫃去巷口趕走地痞、取回藥材（俠義+6、銀兩+8、修為+4）', next: 'quest_linan_herb', flag: 'linan_herb_done', karmaDelta: 6, silverDelta: 8, powerDelta: 4 },
+                  { text: '【暗線】趁地痞與夥計爭執時兩頭勒索保護費（惡值+8、銀兩+15）', next: 'quest_linan_extort', flag: 'linan_extort_done', infamyDelta: 8, silverDelta: 15 },
+                  { text: '請茶肆小二端壺粗茶，打聽城外牛家村與官道近況（銀兩-2）', next: 'quest_linan_rumor', silverDelta: -2 },
+                  { text: '在茶肆角落靜坐運功，整理自身內息（每日悟性參悟）', next: 'quest_train_generic', trainKey: 'train_linan_tea', powerDelta: 4 }
                 ],
-                addNpc: [
-                  { name: '丘處機', role: '全真七子・長春子', desc: '剛正不阿，劍法凌厲，正在風雪夜護送忠良之後。', relation: '初識' },
-                  { name: '曲三', role: '酒館掌櫃', desc: '看似跛腳老人，實則精通東海桃花島奇門術數。', relation: '神秘' }
-                ],
-                addEvent: '第一卷：風雪夜踏入牛家村曲三酒館。'
+                addEvent: '初入臨安南街：在市井茶肆打聽江湖風聲。'
               };
             }
-            if (has('stole_silver_tavern')) {
+            // 若已完成臨安委託，且尚未遇過丘處機的銜接事件
+            if (!has('met_qiu_bridge')) {
+              if (s.karma >= 6) {
+                return {
+                  locName: '臨安城・南街茶肆',
+                  text: `你在臨安仗義出手的消息傳進了茶肆。一名背負長劍、神色剛正的全真教道長「丘處機」主動來到你桌前抱拳：「方才聽聞${s.name}小友替藥鋪解圍，行事頗有古風。貧道今晚需往郊外牛家村辦一件緊要之事，若小友得空，可到村口曲三酒館一敘。」`,
+                  choices: [
+                    { text: '欣然應允，動身前往郊外牛家村酒館拜會（丘處機信任+5）', moveTo: 'niujia_village', flag: 'met_qiu_bridge', trustDelta: { '丘處機': 5 } },
+                    { text: '謝過道長賞識，先收下他贈予的傷藥，待會再自行前往（獲金瘡藥）', next: 'quest_linan_gift', flag: 'met_qiu_bridge', trustDelta: { '丘處機': 3 }, addItem: { id: 'item_med', name: '金瘡藥', type: '丹藥', desc: '江湖常見外傷藥，可恢復 20 點氣血。', qty: 1 } }
+                  ],
+                  addNpc: [{ name: '丘處機', role: '全真七子', desc: '剛正豪邁的全真道長，因你行俠仗義而對你頗為賞識。' }]
+                };
+              }
               return {
-                locName: '臨安・牛家村曲三酒館',
-                text: `你再度推開曲三酒館的門，屋內火爐已冷。曲三冷冷盯著你腰間多出的錢袋，將木門半掩：「此處不歡迎手腳不乾淨的過客，請回吧。」`,
+                locName: '臨安城・南街茶肆',
+                text: `茶肆裡有人低聲議論：你日前勒索地痞的手段頗為狠辣。角落一名全真教道士「丘處機」只是冷冷掃了你一眼，便結帳起身往城外牛家村方向去了，顯然無意與你深交。`,
                 choices: [
-                  { text: '誠心致歉並歸還五兩銀子，求他指點牆上陣圖', next: 'scene_tavern_wall', silverDelta: -5, karmaDelta: 5 },
-                  { text: '轉身離開酒館，另往雪夜松林打探消息', moveTo: 'niujia_pine' }
-                ]
-              };
-            }
-            if (has('helped_qiu_snow') && !has('peach_secret')) {
-              return {
-                locName: '臨安・牛家村曲三酒館',
-                text: `你再次回到曲三酒館，雪已漸歇。曲三見是你，臉色柔和了許多，從櫃檯底下取出一塊溫熱麥餅與一卷泛黃圖譜：「丘道長走前託我謝你。我看你悟性不差，牆後這間密室裡的機關，你可願試著解一解？」`,
-                choices: [
-                  { text: '細心推演牆後八卦機關（需悟性 >= 3，開啟桃花奇門線）', next: 'scene_tavern_secret_open', reqInt: 3, powerDelta: 12 },
-                  { text: '謝過曲三好意，收下乾糧後先離開酒館', next: 'scene_tavern_rest', hpDelta: 15 }
-                ]
+                  { text: '無所謂，暗中跟去牛家村看看他究竟在圖謀什麼', moveTo: 'niujia_village', flag: 'met_qiu_bridge', trustDelta: { '丘處機': -5 } },
+                  { text: '打開輿圖前往其他地區尋找機會', openMap: true, flag: 'met_qiu_bridge' }
+                ],
+                addNpc: [{ name: '丘處機', role: '全真七子', desc: '因你惡名在外而對你十分戒備。' }]
               };
             }
             return {
-              locName: '臨安・牛家村曲三酒館',
-              text: `酒館裡只剩餘燼微溫，曲三正收拾行囊準備遠行，見你進來便拱手道：「風雪已過，你也該往塞外大漠或華山走走了。」`,
+              locName: '臨安城・南街茶肆',
+              text: `南街茶肆依舊熙來攘往，林掌櫃見你經過便熱情招呼。你在告示欄旁又看見一則「城北松林護送商隊」的懸賞。`,
               choices: [
-                { text: '在爐火旁調息片刻（氣血+10）', next: 'scene_tavern_rest', hpDelta: 10 },
+                { text: '前往城北松林官道看看商隊懸賞', moveTo: 'pine_road' },
+                { text: '在茶肆靜坐調息（每日悟性參悟）', next: 'quest_train_generic', trainKey: 'train_linan_tea', powerDelta: 4 },
                 { text: '打開輿圖前往其他地區', openMap: true }
               ]
             };
           }
-
-          // 第二卷（十餘年後）重訪牛家村！參考第一卷完成的因果！
-          if (s.eraNum >= 2) {
-            if (has('peach_secret')) {
-              return {
-                locName: '臨安・牛家村曲三酒館（十餘年後）',
-                text: `十餘載過去，曲三酒館已成斷壁殘垣，蛛網滿樑。你憑著當年記下的桃花島八卦暗號，輕輕轉動牆角一塊青磚——暗格竟再度彈開！裡面靜靜躺著當年未曾帶走的《武穆遺書》兵法線索與二十兩黃金。`,
-                choices: [
-                  { text: '記下兵法線索並收起盤纏（修為+15、軍功+10、銀兩+20）', next: 'scene_revisit_niujia_reward', powerDelta: 15, meritDelta: 10, silverDelta: 20, flag: 'got_wumu_clue', rewardKey: 'revisit_niujia_gold', rewardLimit: 1 },
-                  { text: '將暗格恢復原狀，動身前往嘉興醉仙樓', moveTo: 'jiaxing_inn' }
-                ]
-              };
-            }
-            return {
-              locName: '臨安・牛家村舊址（十餘年後）',
-              text: `十餘載後的牛家村已荒涼破敗。你剛踏入廢棄酒館，屋樑上忽傳來一聲冷笑——竟是黑風雙煞「梅超風」循著當年舊怨尋至此處，五指如鉤直撲你面門！`,
-              choices: [
-                { text: '拔兵器硬接梅超風一爪，試探她的破綻', next: 'scene_revisit_mei_fight', hpDelta: -15, powerDelta: 12 },
-                { text: '趁夜色從後窗翻出，趕往嘉興城尋郭靖匯合', moveTo: 'jiaxing_inn' }
-              ]
-            };
-          }
-        }
-
-        if (locId === 'niujia_pine') {
-          if (!has('helped_qiu_snow')) {
-            return {
-              locName: '牛家村・雪夜松林',
-              text: `松林深處雪光映刃，幾名金國王府武士正將「丘處機」圍在中央！丘處機肩頭微傷，仍以一柄長劍苦苦支撐。`,
-              choices: [
-                { text: '立刻衝上前替丘處機攔下左側兩名刀手（修為+10、俠義+10）', next: 'scene_pine_rescue', powerDelta: 10, karmaDelta: 10, hpDelta: -10 },
-                { text: '拾起雪地石塊暗中彈射金兵手腕，助丘處機脫困（修為+8、俠義+8）', next: 'scene_pine_rescue', powerDelta: 8, karmaDelta: 8 },
-                { text: '按兵不動，待雙方拼得兩敗俱傷再看情況', next: 'scene_pine_watch', karmaDelta: -6 }
-              ]
-            };
-          }
+          // 時代 2 重訪臨安
           return {
-            locName: '牛家村・雪夜松林',
-            text: `松林積雪已被先前激戰踩亂，金兵早已退去。你在雪松下撿到一枚丘處機遺落的「全真玉牌」，日後在江南或許用得上。`,
+            locName: '臨安城・南街茶肆（多年後）',
+            text: `十餘年後的臨安依舊繁華，當年的林掌櫃已把藥鋪傳給兒子。聽見你是當年${has('linan_herb_done') ? '出手相助過的恩公' : '在南街留下名號的狠角色'}，店家${has('linan_herb_done') ? '免費奉上一壺陳年好茶與幾兩謝禮' : '連忙賠笑送客'}。`,
             choices: [
-              { text: '檢起雪地裡的全真玉牌，打開輿圖前往下一處', openMap: true, flag: 'has_quanzhen_token', rewardKey: 'pine_quanzhen_token', rewardLimit: 1 }
+              ...(has('linan_herb_done') ? [{ text: '飲茶敘舊，收下藥鋪小掌櫃的謝禮（氣血+20、銀兩+5）', next: 'quest_linan_revisit', hpDelta: 20, silverDelta: 5, rewardKey: 'linan_revisit_gift', rewardLimit: 1 }] : []),
+              { text: '打開輿圖前往嘉興或太湖', openMap: true }
             ]
           };
         }
 
-        if (locId === 'huashan_first') {
-          return {
-            locName: '華山・初論劍石坪',
-            text: `寒風掠過華山石坪，石壁上還留著當年「王重陽」與四絕交手時劈出的深邃劍痕。你站在劍痕前，體內微弱的內息似乎受到牽引。`,
-            choices: [
-              { text: '凝神觀摩石壁劍痕，以悟性推演劍步（修為加成）', next: 'scene_huashan_train', powerDelta: 8, trainKey: 'train_huashan_first' },
-              { text: '在石坪避風處盤膝吐納，恢復氣血（氣血+20）', next: 'scene_tavern_rest', hpDelta: 20 },
-              { text: '動身前往塞外大漠或牛家村', openMap: true }
-            ]
-          };
-        }
-
-        if (locId === 'desert_cliff') {
-          if (!has('met_guoqin_desert')) {
+        // 2. 牛家村（自創 + 邏輯銜接丘處機與曲三）
+        if (locId === 'niujia_village') {
+          if (!has('niujia_tavern_visited')) {
+            const qiuWarm = trustQiu >= 3;
             return {
-              locName: '塞外大漠・黑風崖',
-              text: `轉眼數年，塞外孤崖風沙漫天。崖頂上，一個濃眉大眼的憨厚少年「郭靖」正咬牙練習掌法。就在此時，崖底竄出一道黑影——鐵屍「梅超風」正欲對少年下毒手！`,
+              locName: '臨安郊外・牛家村',
+              text: qiuWarm
+                ? `暮雪微落，你走進村口「曲三酒館」，丘處機早已在爐火旁等你，順手替你斟了一碗熱酒：「小友來了！這位是掌櫃曲三，這村子外頭今晚不太安寧，剛才村東獵戶說見著幾名鬼祟武士。」`
+                : `你來到僻靜的牛家村，走進村口小酒館。掌櫃「曲三」跛著腳擦拭酒壇，眼神卻警惕地打量你（惡值 ${s.infamy}）；一旁的道士「丘處機」並未多言，只低頭喝著悶酒。`,
               choices: [
-                { text: '飛身躍出替少年郭靖擋下這一爪！（修為+12、俠義+12）', next: 'scene_desert_save_guo', powerDelta: 12, karmaDelta: 12, hpDelta: -12 },
-                { text: '大喝一聲吸引梅超風注意，掩護郭靖往崖下撤退（俠義+10、修為+8）', next: 'scene_desert_save_guo', powerDelta: 8, karmaDelta: 10 },
-                { text: '趁梅超風專注追擊郭靖，暗中搶走她腰間掉落的《九陰》殘頁（修為+18、俠義-12）', next: 'scene_desert_steal_book', powerDelta: 18, karmaDelta: -12 }
+                { text: qiuWarm ? '詢問丘處機：村外武士是衝著誰來的？（信任>=3 解鎖深度對話）' : '點一壺酒坐下，先禮貌向曲三打聽村裡近況（銀兩-2）', next: qiuWarm ? 'quest_niu_qiu_secret' : 'quest_niu_qu3_talk', flag: 'niujia_tavern_visited', silverDelta: qiuWarm ? 0 : -2, trustDelta: { '曲三': 4 } },
+                { text: '主動替曲三修補被寒風吹壞的後窗木栓，贏取信任（俠義+4、曲三信任+5）', next: 'quest_niu_qu3_help', flag: 'niujia_tavern_visited', karmaDelta: 4, trustDelta: { '曲三': 5 } },
+                { text: '趁兩人不注意，偷摸走櫃檯旁一袋碎銀（惡值+8、銀兩+12）', next: 'quest_niu_steal', flag: 'niujia_tavern_visited', infamyDelta: 8, silverDelta: 12, trustDelta: { '曲三': -10, '丘處機': -8 }, rewardKey: 'niu_steal_bag', rewardLimit: 1 }
+              ],
+              addNpc: [{ name: '曲三', role: '牛家村酒館掌櫃', desc: '看似尋常跛腳老人，其實深藏不露。' }]
+            };
+          }
+          if (trustQu >= 5 && !has('peach_secret')) {
+            return {
+              locName: '臨安郊外・牛家村',
+              text: `曲三見你再度來訪，且先前對他頗有照應（信任值 ${trustQu}），便將酒館木門掩上，指著牆上一幅看似塗鴉的星象刻痕：「我看你心思細密，若能參透這牆後的方位，裡頭的東西便送你防身。」`,
+              choices: [
+                { text: '依悟性推演牆面八卦機關（需悟性 >= 3，開啟桃花陣法線）', next: 'quest_niu_secret_open', reqInt: 3, flag: 'peach_secret', powerDelta: 12 },
+                { text: '謝過曲三好意，先在爐火旁歇息片刻', next: 'quest_rest_only', hpDelta: 15 }
               ]
             };
           }
           return {
-            locName: '塞外大漠・黑風崖',
-            text: `大漠孤煙直，昔日少年郭靖已整裝準備南下中原。若你在前傳的事蹟已備齊，此刻正是歲月流轉、步入「第二卷・射鳥正傳」的時刻！`,
+            locName: '臨安郊外・牛家村',
+            text: `雪夜已過，牛家村恢復了往日的寧靜。村口老槐樹下幾名農夫正在清掃積雪。`,
+            choices: [{ text: '打開輿圖前往其他地區', openMap: true }]
+          };
+        }
+
+        // 3. 城北・松林官道（自創護鏢任務 + 邏輯銜接金兵事件）
+        if (locId === 'pine_road') {
+          if (!has('pine_escort_done')) {
+            return {
+              locName: '城北・松林官道',
+              text: `松林深處忽然傳來呼救聲！一輛載著藥材與布匹的民間商車被四名惡漢攔住，領頭的竟還穿著幾分北方官兵制式皮甲，似乎在盤查過路行旅。`,
+              choices: [
+                { text: '【自創委託】挺身喝退惡漢，護送商隊平安過林（俠義+10、修為+8、銀兩+10）', next: 'quest_pine_win', flag: 'pine_escort_done', karmaDelta: 10, powerDelta: 8, silverDelta: 10, hpDelta: -8 },
+                { text: '【惡行】等惡漢搶完後黑吃黑，把商貨與銀兩全吞了（惡值+12、修為+8、銀兩+22）', next: 'quest_pine_rob', flag: 'pine_escort_done', infamyDelta: 12, powerDelta: 8, silverDelta: 22 },
+                { text: '繞道避開衝突，先去塞外邊城看看', moveTo: 'desert_town' }
+              ]
+            };
+          }
+          return {
+            locName: '城北・松林官道',
+            text: `官道上如今商旅往來順暢了不少。樹蔭下有塊平滑青石，適合靜心演練拳腳。`,
             choices: [
-              { text: '⏳ 歲月流轉，隨郭靖一同南下江南（步入第二卷・正傳）', advanceEra: 2 },
-              { text: '再留在塞外與周邊地區歷練一番', openMap: true }
+              { text: '在青石旁演練武學（每日悟性參悟）', next: 'quest_train_generic', trainKey: 'train_pine_stone', powerDelta: 5 },
+              { text: '打開輿圖前往其他地區', openMap: true }
             ]
           };
         }
 
-        // ===== 第二卷：正傳地區 =====
-        if (locId === 'jiaxing_inn') {
-          if (has('saved_guoqin_desert')) {
+        // 4. 塞外・邊城營地（自創牧民任務 ➔ 自然遇見少年郭靖）
+        if (locId === 'desert_town') {
+          if (!has('desert_wolf_done')) {
             return {
-              locName: '嘉興・醉仙樓',
-              text: `你一踏上嘉興醉仙樓，靠窗那名厚實青年便驚喜起身：「${s.name}！你果然也來了江南！」正是當年大漠一別的「郭靖」！\n\n他身旁那位冰雪聰明的青衫少女「黃蓉」也笑吟吟地起身行禮：「常聽靖哥哥提起你的義氣，今日這桌酒菜算我的，樓下楊康與歐陽克好像也在打什麼鬼主意呢。」`,
+              locName: '塞外・邊城營地',
+              text: `塞外風沙撲面，營地邊的老牧民巴圖正急得團團轉：昨晚一群草原孤狼咬傷了羊群，還有一隻特別壯碩的頭狼盤踞在西邊黑風崖下。營地角落裡，有個濃眉大眼的憨厚少年正默默幫他修理羊欄。`,
               choices: [
-                { text: '與郭靖、黃蓉同桌暢飲，商議應對樓下楊康與歐陽克之策（俠義+8）', next: 'scene_inn_ally_talk', karmaDelta: 8, powerDelta: 8 },
-                { text: '請黃蓉帶路前往城西破廟拜訪北丐「洪七公」', moveTo: 'jiaxing_temple' },
-                { text: '先去樓下試探歐陽克的口風', next: 'scene_inn_test_ouyang', powerDelta: 6 }
+                { text: '【自創委託】邀那憨厚少年一同去黑風崖驅趕狼群（俠義+10、修為+10、郭靖信任+8）', next: 'quest_desert_guo', flag: 'desert_wolf_done', karmaDelta: 10, powerDelta: 10, trustDelta: { '郭靖': 8 }, hpDelta: -8 },
+                { text: '獨自去驅趕狼群並取下狼皮賣給商隊（銀兩+18、修為+8）', next: 'quest_desert_solo', flag: 'desert_wolf_done', silverDelta: 18, powerDelta: 8 }
+              ]
+            };
+          }
+          return {
+            locName: '塞外・邊城營地',
+            text: `營地炊煙裊裊，巴圖大叔笑著遞給你一碗熱馬奶酒。你在此地的歷練已經相當紮實，若想看看十餘年後江南的變化，可以隨時推進時代！`,
+            choices: [
+              { text: '⏳ 歲月流轉，南下江南（步入第二卷・江南風起）', advanceEra: 2 },
+              { text: '打開輿圖繼續在時代一各處探索', openMap: true }
+            ]
+          };
+        }
+
+        // 5. 嘉興城・青石長街（時代二核心城市）
+        if (locId === 'jiaxing_street') {
+          if (!has('jiaxing_brawl_done')) {
+            return {
+              locName: '嘉興城・青石長街',
+              text: `嘉興水鄉小橋流水，長街上茶樓酒肆林立。你剛走過石橋，便見一群白衣家丁正圍著一名賣藝老漢砸攤子，二樓「醉仙樓」窗口似乎有兩道目光正往下看。`,
+              choices: [
+                { text: '上前扶起老漢並逼退白衣家丁（俠義+10、修為+8）', next: 'quest_jiaxing_hero', flag: 'jiaxing_brawl_done', karmaDelta: 10, powerDelta: 8, trustDelta: { '郭靖': 5, '黃蓉': 5 } },
+                { text: '冷眼旁觀，甚至順手牽羊摸走老漢散落的銅錢（惡值+8、銀兩+6）', next: 'quest_jiaxing_cold', flag: 'jiaxing_brawl_done', infamyDelta: 8, silverDelta: 6, trustDelta: { '郭靖': -6, '黃蓉': -6 } },
+                { text: '先去街角書畫攤買把摺扇，再上醉仙樓聽曲（銀兩-3）', next: 'quest_jiaxing_inn_meet', flag: 'jiaxing_brawl_done', silverDelta: -3 }
+              ]
+            };
+          }
+          // 根據信任值與俠義/惡值決定郭靖黃蓉是否邀請你
+          if (trustGuo >= 5 || s.karma >= 20) {
+            return {
+              locName: '嘉興城・青石長街（醉仙樓）',
+              text: `「郭靖」與「黃蓉」從醉仙樓下來與你相見！因為你過往累積的信義（郭靖信任 ${trustGuo}、俠義 ${s.karma}），黃蓉笑吟吟道：「就知道你是靠得住的朋友！城西古廟那邊有個愛吃雞的老前輩，要不要一起去見見？」`,
+              choices: [
+                { text: '與郭靖、黃蓉同去城西古廟拜訪「洪七公」', moveTo: 'jiaxing_temple', trustDelta: { '黃蓉': 3 } },
+                { text: '詢問黃蓉關於「太湖渡口」與桃花島的傳聞', moveTo: 'taihu_ferry' },
+                { text: '打開輿圖前往其他地區', openMap: true }
               ],
               addNpc: [
-                { name: '郭靖', role: '大漠義兄/摯友', desc: '因你當年在塞外相救，對你極為信賴。', relation: '生死之交' },
-                { name: '黃蓉', role: '桃花島少主', desc: '因郭靖之故對你頗有好感，願意與你分享江湖機密。', relation: '友善' }
-              ]
-            };
-          }
-          // 若前傳沒救郭靖，甚至偷了九陰殘頁
-          if (has('took_jiuyin_evil')) {
-            return {
-              locName: '嘉興・醉仙樓',
-              text: `你踏上醉仙樓時，靠窗的「郭靖」與「黃蓉」對你僅有幾分陌生戒備。黃蓉手中翠竹棒輕輕一敲桌面：「閣下身上好重的陰寒內息，莫非與黑風雙煞有關？」`,
-              choices: [
-                { text: '坦然抱拳化解誤會，表露自己無意為敵（俠義+6）', next: 'scene_inn_ally_talk', karmaDelta: 6 },
-                { text: '冷笑一聲，反問樓下歐陽克是否也算你們的對頭', next: 'scene_inn_test_ouyang', powerDelta: 8 }
-              ],
-              addNpc: [
-                { name: '郭靖', role: '江南少俠', desc: '性情敦厚，正與黃蓉同遊江南。', relation: '戒備' },
-                { name: '黃蓉', role: '桃花島少主', desc: '心思細密，對你的來歷抱持懷疑。', relation: '警惕' }
+                { name: '郭靖', role: '江南少俠', desc: '重情重義，與你交情頗深。' },
+                { name: '黃蓉', role: '桃花島少主', desc: '冰雪聰明，因信任你而願意透露江湖秘辛。' }
               ]
             };
           }
           return {
-            locName: '嘉興・醉仙樓',
-            text: `嘉興醉仙樓高朋滿座，靠窗一桌坐著濃眉大眼的「郭靖」與手持翠竹棒的少女「黃蓉」。見你氣度不凡，黃蓉笑著招手：「這位俠士面生得很，敢不敢接靖哥哥一招試試身手？」`,
+            locName: '嘉興城・青石長街',
+            text: `街上白衣公子「歐陽克」搖著摺扇與你擦肩而過。${s.infamy >= 15 ? '他嗅到你身上的狠辣氣息，低聲一笑：「閣下手段夠黑，若有興趣，白駝山莊隨時歡迎。」' : '他淡淡瞥了你一眼便轉入酒樓。'}`,
             choices: [
-              { text: '穩住下盤接郭靖一招「亢龍有悔」，以武會友（修為+12、氣血-10）', next: 'scene_inn_ally_talk', powerDelta: 12, hpDelta: -10, karmaDelta: 5 },
-              { text: '誇讚樓中酒菜，以文會友結識二人（銀兩-3）', next: 'scene_inn_ally_talk', silverDelta: -3, karmaDelta: 4 }
-            ],
-            addNpc: [
-              { name: '郭靖', role: '江南少俠', desc: '剛出大漠，正學降龍掌法。', relation: '初識' },
-              { name: '黃蓉', role: '桃花島少主', desc: '古靈精怪，善辨人心。', relation: '好奇' }
+              ...(s.infamy >= 15 ? [{ text: '【惡道支線】與歐陽克交換情報，打聽西域毒功法門（惡值+5、修為+14）', next: 'quest_ouyang_dark', infamyDelta: 5, powerDelta: 14, rewardKey: 'ouyang_dark_deal', rewardLimit: 1 }] : []),
+              { text: '前往城西古廟或太湖渡口看看', openMap: true }
             ]
           };
         }
 
+        // 6. 嘉興・城西古廟
         if (locId === 'jiaxing_temple') {
-          return {
-            locName: '嘉興・城西破廟',
-            text: `破廟裡火光噼啪，九指神丐「洪七公」正捧著叫化雞大快朵頤。見你進門，他上下打量了一番：「${has('saved_guoqin_desert') ? '喔！你就是靖兒常掛在嘴邊的救命恩人？' : '這小娃娃根骨倒還湊合！'}想學老叫化的功夫，拿好酒或真本事來換！」`,
-            choices: [
-              { text: '花十兩銀子買上好女兒紅孝敬洪七公（銀兩-10、修為+18、獲降龍掌前三式）', next: 'scene_temple_learn', silverDelta: -10, powerDelta: 18, addSkill: { name: '降龍十八掌（前三式）', type: '武學', realm: '略有小成' } },
-              { text: '請教洪七公拆招心法並反覆演練（修為依悟性加成）', next: 'scene_temple_advice', powerDelta: 8, trainKey: 'train_temple_hong' },
-              { text: '告辭破廟，前往其他地區', openMap: true }
-            ],
-            addNpc: [
-              { name: '洪七公', role: '北丐・丐幫幫主', desc: '武功絕頂，嗜吃如命，最敬重義氣俠士。', relation: '賞識' }
-            ]
-          };
-        }
-
-        if (locId === 'peach_island') {
-          if (has('peach_secret')) {
+          if (!has('temple_beggar_done')) {
             return {
-              locName: '東海・桃花島試劍亭',
-              text: `你循著牛家村密室領悟的五行方位，竟毫無阻礙地穿過桃花迷陣！「黃藥師」站在試劍亭前微露驚訝：「你竟破得了我徒兒曲三留下的暗算陣法？看來確有幾分門道。」`,
+              locName: '嘉興・城西古廟',
+              text: `古廟破敗卻飄著奇異肉香，一名衣衫襤褸、少了一根指頭的老乞丐「洪七公」正靠在供桌旁啃雞腿，嘴裡嘟囔著沒酒配菜真掃興。`,
               choices: [
-                { text: '向黃藥師請教「彈指神通」發勁法門（修為+18、獲武學）', next: 'scene_peach_master', powerDelta: 18, addSkill: { name: '彈指神通（心法）', type: '武學', realm: '略有小成' } },
-                { text: '與黃藥師對弈參悟奇門音律（修為依悟性加成）', next: 'scene_peach_master', powerDelta: 8, trainKey: 'train_peach_chess' }
+                { text: '花 10 兩銀子去買上好女兒紅孝敬老乞丐（銀兩-10、洪七公信任+8、修為+12）', next: 'quest_hong_wine', flag: 'temple_beggar_done', silverDelta: -10, powerDelta: 12, trustDelta: { '洪七公': 8 } },
+                { text: '若你惡值過高（惡值 >= 15），直接搶他手裡的叫化雞！（惡值+10、氣血-15）', next: 'quest_hong_fight', flag: 'temple_beggar_done', infamyDelta: 10, hpDelta: -15, trustDelta: { '洪七公': -15 } },
+                { text: '禮貌打個招呼便靜坐一旁，不打擾前輩用膳', next: 'quest_rest_only', hpDelta: 10 }
               ],
-              addNpc: [
-                { name: '黃藥師', role: '東海桃花島主', desc: '孤傲博學，見你通曉其門下陣法，對你頗為青眼。', relation: '認可' }
+              addNpc: [{ name: '洪七公', role: '九指神丐', desc: '嗜吃如命卻嫉惡如仇的丐幫幫主。' }]
+            };
+          }
+          if (trustHong >= 8 && s.karma >= 15) {
+            return {
+              locName: '嘉興・城西古廟',
+              text: `洪七公見你重信守義（信任 ${trustHong}、俠義 ${s.karma}），大笑拍肩：「好小子！老叫化今日心情好，這套掌法的前兩式與拆招心法，你拿去練練！」`,
+              choices: [
+                { text: '拜謝洪七公，反覆演練降龍掌拆招（每日悟性參悟、獲降龍掌）', next: 'quest_train_generic', trainKey: 'train_hong_palm', powerDelta: 10, addSkill: { name: '降龍十八掌（初式）', type: '武學', realm: '略有小成' } },
+                { text: '打開輿圖前往太湖或推進時代', openMap: true }
               ]
             };
           }
           return {
-            locName: '東海・桃花島試劍亭',
-            text: `桃花林依五行八卦排列，你費了不少氣力才走到試劍亭。「黃藥師」冷眼看著你：「外人擅闖桃花島，接我三招彈指神通不倒，便准你留下。」`,
-            choices: [
-              { text: '以自身悟性推算方位閃避（需悟性 >= 3，修為+14）', next: 'scene_peach_master', reqInt: 3, powerDelta: 14 },
-              { text: '硬扛一指後抱拳認輸，暫且退離（氣血-15、修為+10）', next: 'scene_peach_master', hpDelta: -15, powerDelta: 10 }
-            ],
-            addNpc: [
-              { name: '黃藥師', role: '東海桃花島主', desc: '性情孤傲，不喜外人踏足桃花島。', relation: '考驗' }
-            ]
+            locName: '嘉興・城西古廟',
+            text: `古廟裡火堆已熄，洪七公不知雲遊何方去了。${s.infamy >= 15 ? '地上留著幾道丐幫警戒暗號，顯然他們對你並不歡迎。' : '牆角只剩幾隻空酒壇。'}`,
+            choices: [{ text: '打開輿圖前往其他地區', openMap: true }]
           };
         }
 
-        if (locId === 'yanyu_tower') {
+        // 7. 太湖・漁村渡口
+        if (locId === 'taihu_ferry') {
           return {
-            locName: '嘉興・煙雨樓',
-            text: `暴雨傾盆，煙雨樓上已成江南最大戰局！黃藥師、歐陽鋒與丘處機各展絕學，樓下楊康與金國高手企圖趁亂偷襲郭靖與黃蓉！\n\n（若你持有前傳「全真玉牌」，可即時號令全真弟子布陣；若得黃藥師認可，亦可借陣勢退敵。）`,
+            locName: '太湖・漁村渡口',
+            text: `太湖煙波浩渺，漁民們正在整理漁網。${has('peach_secret') ? '老船夫認出你身上竟帶著牛家村曲三留下的桃花島暗記，壓低聲音道：「客官若要出海尋訪黃藥師，老漢可送你一程！」' : '一名歸雲莊門人正在碼頭盤查過路船隻，似乎在防備金國水賊。'}`,
             choices: [
-              { text: '【主線決戰】亮出全真玉牌並聯手郭靖突圍（修為+16、俠義+15、軍功+10）', next: 'scene_yanyu_climax', powerDelta: 16, karmaDelta: 15, meritDelta: 10, hpDelta: -10 },
-              { text: '在樓中專注應對歐陽鋒的蛤蟆功餘波（修為+18、氣血-15）', next: 'scene_yanyu_climax', powerDelta: 18, hpDelta: -15 },
-              { text: '趁亂從暗處觀察楊康之死與各方破綻（修為+12）', next: 'scene_yanyu_climax', powerDelta: 12 }
+              ...(has('peach_secret') ? [{ text: '乘船出海拜會桃花島「黃藥師」（修為+16、獲彈指心法）', next: 'quest_peach_visit', powerDelta: 16, addSkill: { name: '彈指神通（心法）', type: '武學', realm: '略有小成' }, rewardKey: 'peach_island_skill', rewardLimit: 1 }] : []),
+              { text: '【自創委託】幫渡口漁民擊退騷擾的水賊（俠義+8、銀兩+12、修為+8）', next: 'quest_taihu_pirates', karmaDelta: 8, silverDelta: 12, powerDelta: 8, rewardKey: 'taihu_pirate_quest', rewardLimit: 1 },
+              { text: '⏳ 歲月流轉，十餘載後前往終南山與襄陽（步入第三卷・後傳）', advanceEra: 3 }
             ]
           };
         }
 
-        // ===== 第三卷：後傳地區 =====
-        if (locId === 'zhongnan_gumu') {
+        // 8. 終南山腳・山道茶寮（時代三）
+        if (locId === 'zhongnan_inn') {
+          if (!has('zhongnan_rescue_done')) {
+            return {
+              locName: '終南山腳・山道茶寮',
+              text: `山道雲霧繚繞，茶寮裡一名全真道童正慌張地替一位受了毒針傷的年輕旅人包紮。門外一名斷臂青年「楊過」神色冷峻地持劍守在門口，防備著山下追來的赤練仙子「李莫愁」。`,
+              choices: [
+                { text: '主動拿出傷藥並聯手楊過逼退李莫愁（俠義+12、修為+14、楊過信任+10）', next: 'quest_yang_ally', flag: 'zhongnan_rescue_done', karmaDelta: 12, powerDelta: 14, trustDelta: { '楊過': 10 }, hpDelta: -10 },
+                { text: '趁亂不插手，只在旁觀察李莫愁的五毒神掌路數（惡值+5、修為+10）', next: 'quest_yang_cold', flag: 'zhongnan_rescue_done', infamyDelta: 5, powerDelta: 10, trustDelta: { '楊過': -6 } },
+                { text: '打開輿圖先去襄陽城南門看看戰況', moveTo: 'xiangyang_south' }
+              ],
+              addNpc: [{ name: '楊過', role: '古墓派弟子', desc: '性情桀驁重情，你對他的態度決定他是否願與你並肩。' }]
+            };
+          }
+          if (trustYang >= 8) {
+            return {
+              locName: '終南山腳・古墓石階',
+              text: `楊過見你上山（信任 ${trustYang}），難得露出笑容，邀你與白衣「小龍女」一同進入古墓寒玉床靜修，還談起襄陽城外的蒙古大軍動向。`,
+              choices: [
+                { text: '於寒玉床靜修內息（每日悟性參悟、氣血+20）', next: 'quest_train_generic', trainKey: 'train_gumu_bed', powerDelta: 10, hpDelta: 20 },
+                { text: '與楊過相約同赴襄陽城南門助陣', moveTo: 'xiangyang_south' }
+              ],
+              addNpc: [{ name: '小龍女', role: '古墓派掌門', desc: '白衣出塵，因楊過信任你而準你入墓靜修。' }]
+            };
+          }
           return {
-            locName: '終南山・重陽宮與活死人墓',
-            text: `十餘載後，終南山雲霧依舊。重陽宮石階前，少年「楊過」正與全真道士爭執，古墓石門旁白衣女子「小龍女」靜立如雪，而山道下方正傳來「李莫愁」的冰魄銀針破空聲！`,
-            choices: [
-              { text: '出手替楊過與小龍女擊退李莫愁（修為+15、俠義+12、獲古墓好感）', next: 'scene_gumu_inside', flag: 'gumu_friend', powerDelta: 15, karmaDelta: 12, hpDelta: -10 },
-              { text: '勸阻雙方衝突，陪楊過退入古墓休整（修為+10、俠義+6）', next: 'scene_gumu_inside', flag: 'gumu_friend', powerDelta: 10, karmaDelta: 6 },
-              { text: '直接南下襄陽城參與守城戰局', moveTo: 'xiangyang_gate' }
-            ],
-            addNpc: [
-              { name: '楊過', role: '古墓傳人・西狂', desc: '性情桀驁重情，武學天賦極高。', relation: '投緣' },
-              { name: '小龍女', role: '古墓派掌門', desc: '白衣出塵，擅長玉女素心劍法。', relation: '清冷' },
-              { name: '李莫愁', role: '赤練仙子', desc: '擅使冰魄銀針與五毒神掌，心狠手辣。', relation: '敵對' }
-            ]
+            locName: '終南山腳・山道茶寮',
+            text: `古墓石門緊閉，山道上只剩松濤聲聲。`,
+            choices: [{ text: '打開輿圖前往襄陽城或華山', openMap: true }]
           };
         }
 
-        if (locId === 'sword_tomb') {
+        // 9. 襄陽城・南門貨棧（時代三核心城市）
+        if (locId === 'xiangyang_south') {
           return {
-            locName: '深谷・獨孤劍塚',
-            text: `山洪奔騰如雷，一隻巨雕伴著斷臂的「楊過」在激流中練劍。你望著石壁上「重劍無鋒，大巧不工」八個字，心中震動不已。`,
+            locName: '襄陽城・南門貨棧',
+            text: `襄陽城內戒備森嚴，糧草車隊川流不息。${trustGuo >= 8 || s.karma >= 25 ? '昔日故人「郭靖」與「黃蓉」就在城樓調度軍務，見你趕來立刻熱情迎上，邀你一同參與城防與斥候清剿！' : '城防軍官正在招募江湖好手協助運糧與巡防，街角也有幾名蒙古細作暗中窺伺。'}`,
             choices: [
-              { text: '隨楊過在山洪中演練重劍心法（修為依悟性加成、獲重劍意）', next: 'scene_sword_tomb_done', powerDelta: 12, hpDelta: -10, trainKey: 'train_sword_tomb', addSkill: { name: '玄鐵重劍意', type: '武學', realm: '登峰造極' } },
-              { text: '邀楊過立刻趕赴襄陽城救援郭靖夫婦', moveTo: 'xiangyang_gate' }
+              { text: '【城防委託】協助郭靖夫婦清剿城外蒙古斥候營地（俠義+15、修為+15、氣血-12）', next: 'quest_xiangyang_scout', karmaDelta: 15, powerDelta: 15, hpDelta: -12, trustDelta: { '郭靖': 6, '黃蓉': 6 }, rewardKey: 'xiangyang_scout_once', rewardLimit: 1 },
+              { text: '【戰場決戰】正面迎戰來襲的金輪法王先鋒部隊（修為+20、俠義+15）', next: 'quest_xiangyang_boss', powerDelta: 20, karmaDelta: 15, hpDelta: -18, rewardKey: 'xiangyang_boss_once', rewardLimit: 1 },
+              { text: '前往華山之巔松風亭，印證此生武學與結算結局', moveTo: 'huashan_peak' }
             ]
           };
         }
 
+        // 10. 深谷・斷腸崖畔
         if (locId === 'broken_cliff') {
           return {
-            locName: '絕情谷・斷腸崖',
-            text: `雲海翻湧，斷腸崖壁上刻著「十六年後，在此相會」八字。你在崖縫石洞發現一瓶珍貴的「玉蜂漿」與一株斷腸草。`,
+            locName: '深谷・斷腸崖畔',
+            text: `雲海翻湧的斷腸崖畔，藥香四溢。你在石縫間看見一窩珍貴的玉蜂巢，還有幾株罕見草藥。`,
             choices: [
-              { text: '檢取石洞玉蜂漿並留信指引楊過與小龍女（俠義+15、氣血+20）', next: 'scene_cliff_done', karmaDelta: 15, hpDelta: 20, powerDelta: 10, rewardKey: 'cliff_honey_pick', rewardLimit: 2 },
-              { text: '吞服玉蜂漿自行療傷（氣血+30、修為+12）', next: 'scene_cliff_done', hpDelta: 30, powerDelta: 12 }
+              { text: '採集「玉蜂漿」備用（氣血+25、限採 2 次）', next: 'quest_rest_only', hpDelta: 25, rewardKey: 'cliff_honey_v4', rewardLimit: 2 },
+              { text: '在崖畔靜坐聽風參悟（每日悟性參悟）', next: 'quest_train_generic', trainKey: 'train_cliff_wind', powerDelta: 8 },
+              { text: '打開輿圖前往其他地區', openMap: true }
             ]
           };
         }
 
-        if (locId === 'xiangyang_gate') {
-          const boost = has('saved_guoqin_desert') || has('helped_yanyu');
+        // 11. 華山之巔・松風亭
+        if (locId === 'huashan_peak') {
           return {
-            locName: '襄陽城・北門城樓',
-            text: `戰鼓震天！蒙古國師「金輪法王」率大軍兵臨城下，更挾持了「郭襄」於高台！\n${boost ? '城樓上的「郭靖」與「黃蓉」見你率援軍趕到，立刻將中軍令旗交予你調度！' : '城樓守軍正浴血苦戰，郭靖與黃蓉見你趕來援手，頓時士氣大振！'}`,
+            locName: '華山之巔・松風亭',
+            text: `登臨華山絕頂，群峰如畫。無論你選擇成為一代俠者、逍遙散人還是獨行梟雄（當前修為 ${s.power}｜俠義 ${s.karma}｜惡值 ${s.infamy}），都可以在此印證武學並為這段江湖畫下句點。`,
             choices: [
-              { text: '與楊過聯手飛石破高台，正面硬撼金輪法王（修為+20、軍功+20、俠義+15）', next: 'scene_xiangyang_win', powerDelta: 20, meritDelta: 20, karmaDelta: 15, hpDelta: -18 },
-              { text: `隨黃蓉佈置奇門陣法火燒敵軍糧草${has('peach_secret') ? '（桃花陣法加持，軍功額外+10！）' : ''}`, next: 'scene_xiangyang_win', meritDelta: has('peach_secret') ? 28 : 18, karmaDelta: 12, powerDelta: 15 },
-              { text: '獨自衝入亂軍護送郭襄與百姓撤離（俠義+20、軍功+14）', next: 'scene_xiangyang_win', karmaDelta: 20, meritDelta: 14, powerDelta: 12, hpDelta: -15 },
-              { text: '趁亂奪取金輪法王的《龍象般若功》秘笈後抽身（修為+25、俠義-20）', next: 'scene_xiangyang_win', powerDelta: 25, karmaDelta: -20 }
-            ],
-            addNpc: [
-              { name: '金輪法王', role: '蒙古國師', desc: '十層龍象般若功威震草原，為襄陽大戰最大強敵。', relation: '宿敵' },
-              { name: '郭襄', role: '小東邪', desc: '郭靖與黃蓉之女，靈動豪爽。', relation: '友善' }
-            ]
-          };
-        }
-
-        if (locId === 'huashan_final') {
-          return {
-            locName: '華山之巔・第三次論劍',
-            text: `秋高氣爽，華山絕頂迎來第三次論劍：黃藥師、楊過、郭靖、一燈與周伯通齊聚一堂。\n\n眾人看著一路從前傳走來的你（境界：${computeRealm(s.power)}｜修為 ${s.power}｜俠義 ${s.karma}｜軍功 ${s.merit}），舉杯相邀：「這片江湖的最終章，由你親手落筆。」`,
-            choices: [
-              { text: '🏆 結算此生因果，見證屬於你的射鳥最終結局', next: '__ENDING__' },
-              { text: '暫不收官，再下山去各地區遊歷一番', openMap: true }
+              { text: '🏆 結算此生因果與人物關係，見證最終結局', next: '__ENDING__' },
+              { text: '暫不收官，在松風亭參悟劍意（每日悟性參悟）', next: 'quest_train_generic', trainKey: 'train_huashan_final', powerDelta: 10 },
+              { text: '下山繼續在各城鎮遊歷', openMap: true }
             ]
           };
         }
@@ -845,183 +831,134 @@
         return null;
       }
 
-      // 單步事件後續節點（所有選項都緊扣當下劇情，不亂跳年代）
+      // 各項任務與對話結算節點
       const STEP_NODES = {
-        scene_tavern_alert: {
-          text: () => `丘處機聞言神色一凜，反手握住劍柄：「好！這幾名金兵衝著後院忠良遺孤而來，勞煩閣下替貧道守住前門，別讓他們驚擾了裡面！」`,
+        quest_linan_herb: {
+          text: () => `你三兩下便趕跑了巷口地痞，替林掌櫃搶回藥籠。林掌櫃感激地塞給你八兩銀子作為酬謝，街坊間開始流傳你的俠名。`,
+          choices: [{ text: '回到茶肆看看還有沒有新消息', moveTo: 'linan_market' }]
+        },
+        quest_linan_extort: {
+          text: () => `你冷笑著把地痞與藥鋪夥計各敲詐了一筆，囊中多出十五兩銀子，但周遭商販看你的眼神都帶上了幾分畏懼與厭惡。`,
+          choices: [{ text: '收好銀兩離開巷口，看看茶肆有什麼動靜', moveTo: 'linan_market' }]
+        },
+        quest_linan_rumor: {
+          text: () => `茶肆小二壓低聲音道：「最近郊外牛家村夜裡常有練家子出沒，城北松林官道也常有商隊徵護衛呢。」`,
           choices: [
-            { text: '拔兵器守住酒館大門，迎戰衝進來的金兵先鋒', next: 'scene_pine_rescue', flag: 'helped_qiu_snow', powerDelta: 10, karmaDelta: 8, hpDelta: -8 },
-            { text: '推翻酒桌擋住門縫，拉著丘處機從後院松林突圍', moveTo: 'niujia_pine', flag: 'helped_qiu_snow' }
+            { text: '前往郊外牛家村看看', moveTo: 'niujia_village' },
+            { text: '前往城北松林官道看看', moveTo: 'pine_road' },
+            { text: '留在臨安茶肆接委託', moveTo: 'linan_market' }
           ]
         },
-        scene_tavern_wall: {
-          text: () => `你趁亂掃了一眼牆面暗格，只見八卦方位中「坎位」微凹。曲三恰好抬眼看了你一下，低聲道：「外頭兵荒馬亂，少俠眼神倒尖。」`,
-          choices: [
-            { text: '記下方位並順手替曲三擋開一名破門的金兵（俠義+6、修為+6）', next: 'scene_pine_rescue', flag: 'helped_qiu_snow', karmaDelta: 6, powerDelta: 6 },
-            { text: '趁曲三不備，從櫃檯暗抽一袋碎銀後溜出後門（銀兩+15、俠義-8）', next: 'scene_tavern_stole', flag: 'stole_silver_tavern', silverDelta: 15, karmaDelta: -8, rewardKey: 'tavern_steal_silver', rewardLimit: 1 }
-          ]
+        quest_linan_gift: {
+          text: () => `丘處機留下兩瓶金瘡藥便轉身離去，臨行前叮囑你若有空可去牛家村曲三酒館找他。`,
+          choices: [{ text: '打開輿圖選擇下一步去處', openMap: true }]
         },
-        scene_tavern_listen: {
-          text: () => `你抿了一口熱酒，聽見丘處機與曲三低聲提及「江南七怪」與「十八年之約」。正欲再聽，門板已被金兵一腳踹開！`,
-          choices: [
-            { text: '拍案而起，助丘處機迎敵', next: 'scene_pine_rescue', flag: 'helped_qiu_snow', powerDelta: 8, karmaDelta: 8 },
-            { text: '翻窗躍入雪夜松林觀望', moveTo: 'niujia_pine' }
-          ]
+        quest_niu_qiu_secret: {
+          text: () => `因丘處機十分信任你，他低聲告訴你金兵追殺忠良遺孤的始末，並傳授了一式全真入門劍訣給你防身。`,
+          choices: [{ text: '拜謝丘道長，前往城北松林或塞外邊城歷練', openMap: true }],
+          addSkill: { name: '全真劍法（初式）', type: '武學', realm: '初窺門徑' }
         },
-        scene_tavern_escort: {
-          text: () => `你迅速護送兩名女眷從酒館後巷撤往安全農舍，避開了正面兵鋒。她們臨別時塞給你一塊溫熱玉佩致謝，並告訴你丘處機正在松林方向殿後。`,
-          choices: [
-            { text: '立刻折返雪夜松林支援丘處機', moveTo: 'niujia_pine', flag: 'helped_qiu_snow', karmaDelta: 6 },
-            { text: '在附近調息片刻，準備查看輿圖前往下一地', openMap: true }
-          ]
+        quest_niu_qu3_talk: {
+          text: () => `曲三倒了碗酒給你，雖未深談，但對你的禮貌頗有好感，順口提醒你最近北邊官道不太平。`,
+          choices: [{ text: '謝過曲三，打開輿圖前往其他地區', openMap: true }]
         },
-        scene_tavern_stole: {
-          text: () => `你摸走十五兩碎銀鑽進夜色，背後傳來曲三冷哼一聲。銀兩雖入手，曲三卻已將你的面貌記在心底。`,
-          choices: [
-            { text: '打開輿圖前往其他地區避風頭', openMap: true }
-          ]
+        quest_niu_qu3_help: {
+          text: () => `你手腳俐落地修好木栓，曲三臉上難得露出一絲笑意，對你的信任增加了不少。`,
+          choices: [{ text: '再與曲三聊聊或查看牆面', moveTo: 'niujia_village' }]
         },
-        scene_tavern_secret_open: {
-          text: () => `你依八卦生剋輕叩青磚，「喀啦」一聲，壁後竟然露出一間暗室！裡面陳列著桃花島陣圖與一卷《落英神劍掌》基礎圖譜！`,
-          choices: [
-            { text: '仔細研讀圖譜要訣，習得落英神劍掌（修為+14、開啟桃花線）', next: 'scene_tavern_rest', flag: 'peach_secret', powerDelta: 14, addSkill: { name: '落英神劍掌', type: '武學', realm: '初窺門徑' } }
-          ]
+        quest_niu_steal: {
+          text: () => `你摸走碎銀鑽進夜色，但曲三與丘處機早已察覺不對，從此對你徹底失望並心生戒備。`,
+          choices: [{ text: '打開輿圖前往其他地區', openMap: true }]
         },
-        scene_tavern_rest: {
-          text: () => `你在安靜下來的地方調勻內息，傷勢與體力恢復了不少。接下來該去哪裡呢？`,
-          choices: [
-            { text: '打開江湖輿圖，選擇下一個前往的地區', openMap: true }
-          ]
+        quest_niu_secret_open: {
+          text: () => `青磚緩緩移開，牆後竟是一間桃花島密室！你在裡面獲得了《落英神劍掌》入門圖譜。`,
+          choices: [{ text: '收好圖譜，打開輿圖前往下一處', openMap: true }],
+          addSkill: { name: '落英神劍掌', type: '武學', realm: '初窺門徑' }
         },
-        scene_pine_rescue: {
-          text: () => `幾聲金鐵交鳴後，金國追兵見討不到好處，吹哨撤入雪夜。丘處機長舒一口氣，鄭重朝你抱拳：「多謝相助！這式全真劍訣你且記好。日後若在塞外大漠遇見名為『郭靖』的少年，務必照拂一二。」`,
+        quest_pine_win: {
+          text: () => `你出手俐落擊退惡漢，商隊掌櫃千恩萬謝地奉上十兩酬金，並告訴你北邊塞外營地最近缺好手驅趕狼群。`,
           choices: [
-            { text: '拜謝丘道長，前往塞外大漠黑風崖尋找郭靖', moveTo: 'desert_cliff', flag: 'helped_qiu_snow' },
-            { text: '打開輿圖查看還能去哪裡歷練', openMap: true, flag: 'helped_qiu_snow' }
-          ],
-          addSkill: { name: '全真劍法（初式）', type: '武學', realm: '初窺門徑' },
-          addEvent: '前傳因果：雪夜助丘處機擊退金兵，獲贈全真劍法。'
-        },
-        scene_pine_watch: {
-          text: () => `你在樹後冷眼旁觀，丘處機雖獨力殺退金兵，卻也因傷遠走，未曾與你結交。`,
-          choices: [
+            { text: '沿官道北上前往塞外邊城營地', moveTo: 'desert_town' },
             { text: '打開輿圖前往其他地區', openMap: true }
           ]
         },
-        scene_huashan_train: {
-          text: () => `你在石坪迎風練劍半日，對發力與步法大有心得，氣息更加綿長。`,
+        quest_pine_rob: {
+          text: () => `你將雙方趕散後獨吞了商貨銀兩，雖然荷包鼓了不少，卻也背上了「松林黑煞」的惡名。`,
+          choices: [{ text: '打開輿圖前往塞外或其他地區', openMap: true }]
+        },
+        quest_desert_guo: {
+          text: () => `你與那憨厚少年「郭靖」背靠背擊退狼群！郭靖喘著氣高興地抱拳：「多謝你相助！我叫郭靖，日後我們若在江南重逢，定要再痛快喝一場！」`,
           choices: [
-            { text: '打開輿圖前往塞外大漠或牛家村', openMap: true }
+            { text: '與郭靖道別，準備結束前傳歲月前往江南（步入第二卷）', advanceEra: 2 },
+            { text: '先留在當前時代各地區繼續歷練', openMap: true }
+          ],
+          addNpc: [{ name: '郭靖', role: '大漠少年', desc: '因一同驅狼而與你結緣，對你十分信任。' }]
+        },
+        quest_desert_solo: {
+          text: () => `你獨自解決了頭狼並將狼皮賣了個好價錢，少年郭靖只是遠遠看了一眼便轉身離開。`,
+          choices: [
+            { text: '⏳ 歲月流轉，前往江南（步入第二卷）', advanceEra: 2 },
+            { text: '打開輿圖繼續探索', openMap: true }
           ]
         },
-        scene_desert_save_guo: {
-          text: () => `你奮力擋開梅超風的毒爪，少年「郭靖」趁機撿起石塊砸退敵人！他扶起你，眼眶微紅地拱手：「多謝恩公救命之恩！郭靖此生銘記在心，日後江南再會！」\n\n第一卷・前傳的關鍵因果已經圓滿，你可以隨時步入「第二卷・射鳥正傳」！`,
-          choices: [
-            { text: '⏳ 歲月流轉，正式步入「第二卷・射鳥正傳」（前往嘉興醉仙樓）', advanceEra: 2, flag: 'saved_guoqin_desert' },
-            { text: '先留在第一卷其他地區補完探索', openMap: true, flag: 'saved_guoqin_desert' }
-          ],
-          addNpc: [
-            { name: '郭靖', role: '大漠少年', desc: '受你救命之恩，視你為生死之交。', relation: '感恩結義' }
-          ],
-          addEvent: '前傳關鍵：塞外大漠救下少年郭靖。'
+        quest_jiaxing_hero: {
+          text: () => `二樓醉仙樓上的郭靖與黃蓉把這一幕看在眼裡，對你的義舉暗自點頭。`,
+          choices: [{ text: '走上長街與樓上下來的郭靖、黃蓉招呼', moveTo: 'jiaxing_street' }]
         },
-        scene_desert_steal_book: {
-          text: () => `你趁亂抓起那幾頁《九陰》殘篇疾退，雖被梅超風冷眼盯了一眼，卻也從中窺見了陰寒霸道的逆經練法！`,
-          choices: [
-            { text: '⏳ 歲月流轉，帶著殘篇南下「第二卷・射鳥正傳」', advanceEra: 2, flag: 'took_jiuyin_evil' },
-            { text: '打開輿圖先在塞外或華山消化殘篇', openMap: true, flag: 'took_jiuyin_evil' }
-          ],
-          addSkill: { name: '逆行九陰（殘篇）', type: '內功', realm: '初窺門徑' },
-          addEvent: '前傳暗線：奪得《九陰》殘篇，修為大增但心性偏邪。'
+        quest_jiaxing_cold: {
+          text: () => `你冷眼撈了一把銅錢，醉仙樓上的郭靖與黃蓉皺起眉頭，隨即轉身下樓避開了你。`,
+          choices: [{ text: '打開輿圖前往城西古廟或太湖', openMap: true }]
         },
-        scene_revisit_niujia_reward: {
-          text: () => `昔日在牛家村種下的因，今日終於結出碩果。你收好線索與黃金，心知這份兵法日後在襄陽戰場定能派上大用場！`,
-          choices: [
-            { text: '打開輿圖前往嘉興醉仙樓或煙雨樓', openMap: true }
-          ],
-          addEvent: '重訪因果：憑當年桃花暗號開啟牛家村密格，得《武穆遺書》線索。'
+        quest_jiaxing_inn_meet: {
+          text: () => `你在茶樓聽說書人講完半段江南奇聞，對各路高手的動向有了大致了解。`,
+          choices: [{ text: '打開輿圖前往城西古廟或太湖', openMap: true }]
         },
-        scene_revisit_mei_fight: {
-          text: () => `你勉力接下梅超風數招，雖肩頭掛彩，卻也逼退了她的凌厲爪風。這座荒廢的酒館已無留戀之處。`,
+        quest_ouyang_dark: {
+          text: () => `歐陽克低聲指點了你幾句西域勁力運用之法，你雖修為大進，卻也沾染了幾分陰毒氣息。`,
+          choices: [{ text: '打開輿圖前往其他地區', openMap: true }]
+        },
+        quest_hong_wine: {
+          text: () => `洪七公聞著酒香大喜過望，當場替你指點了幾手發勁訣竅，對你的信任大增！`,
+          choices: [{ text: '再向洪七公請教（確認古廟事件）', moveTo: 'jiaxing_temple' }]
+        },
+        quest_hong_fight: {
+          text: () => `老乞丐隨手一拂便把你震退三步，氣得吹鬍子瞪眼：「哪來的毛賊敢搶老叫化的雞！」說罷揚長而去。`,
+          choices: [{ text: '摸摸鼻子打開輿圖離開', openMap: true }]
+        },
+        quest_peach_visit: {
+          text: () => `黃藥師見你竟能破桃花陣入島，破例指點了你幾句彈指神通的氣勁要訣。`,
+          choices: [{ text: '乘船返回渡口或推進時代', openMap: true }]
+        },
+        quest_taihu_pirates: {
+          text: () => `你跳上漁船擊退水賊，太湖渡口漁民感激不盡，湊了十二兩銀子相贈。`,
+          choices: [{ text: '打開輿圖前往其他地區', openMap: true }]
+        },
+        quest_yang_ally: {
+          text: () => `李莫愁見討不到便宜，冷哼一聲撤下山去。楊過收劍朝你拱手：「多謝相助！若不嫌棄，改日可上古墓一敘。」`,
           choices: [
-            { text: '趕往嘉興醉仙樓與群雄匯合', moveTo: 'jiaxing_inn' }
+            { text: '隨楊過前往古墓石階', moveTo: 'zhongnan_inn' },
+            { text: '打開輿圖前往襄陽城', moveTo: 'xiangyang_south' }
           ]
         },
-        scene_inn_ally_talk: {
-          text: () => `席間相談甚歡，黃蓉低聲告訴你，北丐「洪七公」此刻就在城西破廟，而各方高手也正朝「煙雨樓」聚集。`,
-          choices: [
-            { text: '前往城西破廟拜訪洪七公', moveTo: 'jiaxing_temple' },
-            { text: '直接前往煙雨樓迎戰群雄', moveTo: 'yanyu_tower' },
-            { text: '打開輿圖自行選擇地區', openMap: true }
-          ]
+        quest_yang_cold: {
+          text: () => `楊過獨自力戰李莫愁後帶著傷退回古墓，對袖手旁觀的你心生疏離。`,
+          choices: [{ text: '打開輿圖前往襄陽城或斷腸崖', openMap: true }]
         },
-        scene_inn_test_ouyang: {
-          text: () => `歐陽克搖著摺扇冷笑：「閣下好眼力，不過這江南的水深得很，少管閒事為妙。」雙方眼神交鋒，互生忌憚。`,
-          choices: [
-            { text: '回到樓上或前往煙雨樓', moveTo: 'yanyu_tower' },
-            { text: '打開輿圖前往其他地區', openMap: true }
-          ]
+        quest_xiangyang_scout: {
+          text: () => `你帶隊夜襲蒙古斥候營地大獲全勝，郭靖夫婦對你的本事讚不絕口！`,
+          choices: [{ text: '返回襄陽城南門或前往華山論劍', moveTo: 'xiangyang_south' }]
         },
-        scene_temple_learn: {
-          text: () => `洪七公喝了一大口女兒紅，大笑著拍了你肩頭三下：「痛快！這『亢龍有悔』與『見龍在田』老叫化就傳你了！」你只覺掌風渾厚了數倍。`,
-          choices: [
-            { text: '趕往嘉興煙雨樓支援群雄', moveTo: 'yanyu_tower' },
-            { text: '打開輿圖探索東海桃花島或牛家村舊址', openMap: true }
-          ],
-          addEvent: '正傳奇遇：城西破廟獲洪七公傳授降龍掌法。'
+        quest_xiangyang_boss: {
+          text: () => `一場苦戰後，你與守軍合力擊退金輪法王先鋒，城頭士氣大振！`,
+          choices: [{ text: '前往華山之巔松風亭見證結局', moveTo: 'huashan_peak' }]
         },
-        scene_temple_advice: {
-          text: () => `洪七公點撥了幾句以柔化剛的拆招之法，令你受用無窮。`,
-          choices: [
-            { text: '打開輿圖前往煙雨樓或其他地區', openMap: true }
-          ]
+        quest_train_generic: {
+          text: () => `一番靜心參悟下來，你對武學招式與內息運轉又多了幾分體會。`,
+          choices: [{ text: '繼續當前地區探索或打開輿圖', openMap: true }]
         },
-        scene_peach_master: {
-          text: () => `黃藥師拂袖轉身，語氣淡然：「今日到此為止，若你日後在襄陽或終南山仍能守住本心，老夫倒願再會你一會。」`,
-          choices: [
-            { text: '乘船返回嘉興煙雨樓', moveTo: 'yanyu_tower' },
-            { text: '打開輿圖選擇其他地區', openMap: true }
-          ]
-        },
-        scene_yanyu_climax: {
-          text: () => `煙雨樓一戰塵埃落定，楊康身亡，歐陽鋒遁走西域，郭靖與黃蓉也決意北上守衛大宋邊關。\n\n第二卷・正傳的風雲已近尾聲，十餘載後的「第三卷・射鳥後傳」正等著你！`,
-          choices: [
-            { text: '⏳ 歲月流轉，步入「第三卷・射鳥後傳」（前往終南山與襄陽）', advanceEra: 3, flag: 'helped_yanyu' },
-            { text: '先留在第二卷把桃花島或牛家村舊址走完', openMap: true, flag: 'helped_yanyu' }
-          ],
-          addEvent: '正傳高潮：經歷煙雨樓群雄大戰。'
-        },
-        scene_gumu_inside: {
-          text: () => `古墓密室寒玉床上寒氣逼人，你在小龍女默許下調息一週天，內力愈發精純，並記下了幾式《玉女素心劍》的靈動劍訣。`,
-          choices: [
-            { text: '留在寒玉床再參悟《玉女心經》內息（修為依悟性加成）', next: 'scene_gumu_inside', powerDelta: 9, hpDelta: 10, trainKey: 'train_gumu_jadebed' },
-            { text: '前往深谷獨孤劍塚觀摩重劍', moveTo: 'sword_tomb' },
-            { text: '直奔襄陽城北門支援郭靖夫婦', moveTo: 'xiangyang_gate' },
-            { text: '打開輿圖選擇其他地區', openMap: true }
-          ],
-          addSkill: { name: '玉女素心劍（精要）', type: '武學', realm: '略有小成' }
-        },
-        scene_sword_tomb_done: {
-          text: () => `激流中練劍令你筋骨與劍意同時蛻變！楊過收起玄鐵重劍，望向南方天際：「襄陽城那邊戰火正急，我們該動身了！」`,
-          choices: [
-            { text: '與楊過一同馳援襄陽城北門', moveTo: 'xiangyang_gate' },
-            { text: '打開輿圖先去絕情谷一趟', openMap: true }
-          ]
-        },
-        scene_cliff_done: {
-          text: () => `處理完斷腸崖之事，山風吹散雲霧。遠方傳來襄陽方向隱約的號角聲。`,
-          choices: [
-            { text: '趕赴襄陽城北門城樓', moveTo: 'xiangyang_gate' },
-            { text: '打開輿圖前往其他地區', openMap: true }
-          ]
-        },
-        scene_xiangyang_win: {
-          text: () => `一聲震天巨響，金輪法王被眾人聯手擊潰，高台之危解除，蒙古大軍鳴金退去！襄陽百姓歡聲雷動。\n\n戰後不久，天下群雄相約於「華山之巔」舉行第三次論劍，為這三代江湖畫下句點。`,
-          choices: [
-            { text: '登上華山之巔，參加第三次論劍（結算最終結局）', moveTo: 'huashan_final' },
-            { text: '打開輿圖再巡視各地區', openMap: true }
-          ],
-          addEvent: '後傳高潮：襄陽大戰告捷，成功解救郭襄並擊退金輪法王。'
+        quest_rest_only: {
+          text: () => `調息片刻後，你精神飽滿地站起身來。`,
+          choices: [{ text: '打開輿圖前往其他地區', openMap: true }]
         }
       };
 
@@ -1033,10 +970,10 @@
             ? `你當場付諸行動：「${actionText}」。\n\n`
             : `你選擇了「${actionText}」。\n\n`;
         return {
-          text: `${prefix}周遭江湖人物對你的舉動各自有了盤算，你的實戰應變與名聲也隨之增長。接下來你可以繼續在眼前推進，或開啟輿圖前往其他地區觸發事件。`,
+          text: `${prefix}周遭江湖人物對你的舉動各自記下一筆，你的見聞與實戰應變也有所增長。`,
           choices: [
-            { text: '打開江湖輿圖，前往其他地區觸發劇情', openMap: true, powerDelta: 6 },
-            { text: '就地調息整理方才的收穫（修為依悟性加成、氣血+10）', next: 'scene_tavern_rest', powerDelta: 4, hpDelta: 10, trainKey: 'train_general_rest' }
+            { text: '打開江湖輿圖，前往其他城鎮觸發事件', openMap: true, powerDelta: 4 },
+            { text: '就地調息整理方才的收穫（每日悟性參悟）', next: 'quest_train_generic', trainKey: 'train_general_rest', powerDelta: 3, hpDelta: 10 }
           ]
         };
       }
@@ -1045,14 +982,15 @@
         started: false,
         ended: false,
         eraNum: 1,
-        era: '第一卷・射鳥前傳',
+        era: '江湖初年（前傳時期）',
         gender: '俠士',
         name: '沈硯',
         origin: '',
         stats: { str: 2, int: 3, luck: 2, cha: 2 },
         power: 10,
         karma: 0,
-        merit: 0,
+        infamy: 0,
+        npcTrust: {},
         flags: [],
         rewardCounts: {},
         dailyTrainCounts: {},
@@ -1066,14 +1004,13 @@
         hp: 100,
         maxHp: 100,
         silver: 15,
-        locationId: 'niujia_tavern',
-        location: '臨安・牛家村曲三酒館',
+        locationId: 'linan_market',
+        location: '臨安城・南街茶肆',
         currentChoices: [],
         history: [],
         bag: [
           { id: 'item_food', name: '乾糧', type: '食物', desc: '硬邦邦的麥餅，可恢復 10 點氣血。', qty: 2 },
-          { id: 'item_med', name: '金瘡藥', type: '丹藥', desc: '江湖常見外傷藥，可恢復 20 點氣血。', qty: 1 },
-          { id: 'item_wood', name: '江湖信物木牌', type: '奇珍', desc: '刻著微溫暗紋的木牌，串聯三代江湖因果。', qty: 1 }
+          { id: 'item_med', name: '金瘡藥', type: '丹藥', desc: '江湖常見外傷藥，可恢復 20 點氣血。', qty: 1 }
         ],
         skills: [
           { name: '基礎拳腳', type: '武學', realm: '略有小成' },
@@ -1105,6 +1042,12 @@
         } catch (e) {}
       }
 
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
       function processDailyTrainReset() {
         const today = getTodayKey();
         if (state.lastTrainResetDay !== today) {
@@ -1113,12 +1056,6 @@
           saveState();
           if (state.started) renderChoices();
         }
-      }
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
       }
 
       function showToast(msg) {
@@ -1236,12 +1173,12 @@
         el('play-realm').textContent = computeRealm(state.power);
         el('play-power').textContent = state.power;
         el('play-karma').textContent = state.karma;
-        el('play-merit').textContent = state.merit;
+        el('play-infamy').textContent = state.infamy;
 
         const eraBtn = el('btn-advance-era');
         if (state.eraNum < 3 && !state.ended) {
           eraBtn.classList.remove('hidden');
-          eraBtn.textContent = state.eraNum === 1 ? '⏳ 步入第二卷・正傳' : '⏳ 步入第三卷・後傳';
+          eraBtn.textContent = state.eraNum === 1 ? '⏳ 步入江南風起' : '⏳ 步入風雲再起';
         } else {
           eraBtn.classList.add('hidden');
         }
@@ -1263,10 +1200,24 @@
         if (!obj) return;
         if (obj.hpDelta) state.hp = Math.max(1, Math.min(state.maxHp, state.hp + obj.hpDelta));
         if (obj.silverDelta) state.silver = Math.max(0, state.silver + obj.silverDelta);
+        if (obj.karmaDelta) state.karma += obj.karmaDelta;
+        if (obj.infamyDelta) state.infamy += obj.infamyDelta;
+        if (obj.trustDelta) {
+          state.npcTrust = state.npcTrust || {};
+          Object.entries(obj.trustDelta).forEach(([k, v]) => {
+            state.npcTrust[k] = (state.npcTrust[k] || 0) + v;
+          });
+        }
+        if (obj.addItem) {
+          const existing = state.bag.find((i) => i.name === obj.addItem.name);
+          if (existing) existing.qty += obj.addItem.qty || 1;
+          else state.bag.push(Object.assign({}, obj.addItem));
+        }
+
         const limitInfo = getChoiceLimitInfo(obj, state);
         if (limitInfo) {
           if (limitInfo.exhausted) {
-            showToast(limitInfo.isTrain ? '此處悟性參悟已達上限，無法再獲修為' : '此處道具獎勵已領取完畢');
+            showToast(limitInfo.isTrain ? '今日悟性參悟已達上限，明日刷新' : '此處道具獎勵已領取完畢');
             return;
           }
           if (limitInfo.isTrain) {
@@ -1275,7 +1226,7 @@
             const intBonus = (state.stats.int || 1) * 2;
             const totalGain = (obj.powerDelta || 0) + intBonus;
             state.power = Math.max(0, state.power + totalGain);
-            showToast(`✨ 悟性 ${state.stats.int} 加持：修為 +${totalGain}（${limitInfo.used + 1}/${limitInfo.cap} 次）`);
+            showToast(`✨ 悟性 ${state.stats.int} 加持：修為 +${totalGain}（今日 ${limitInfo.used + 1}/${limitInfo.cap}）`);
           } else {
             state.rewardCounts = state.rewardCounts || {};
             state.rewardCounts[limitInfo.key] = limitInfo.used + 1;
@@ -1284,11 +1235,7 @@
         } else if (obj.powerDelta) {
           state.power = Math.max(0, state.power + obj.powerDelta);
         }
-        if (obj.karmaDelta) state.karma += obj.karmaDelta;
-        if (obj.meritDelta) state.merit += obj.meritDelta;
-        if (obj.intDelta) state.stats.int += obj.intDelta;
-        if (obj.strDelta) state.stats.str += obj.strDelta;
-        if (obj.luckDelta) state.stats.luck += obj.luckDelta;
+
         if (obj.flag && !state.flags.includes(obj.flag)) state.flags.push(obj.flag);
         if (obj.addEvent && !state.events.includes(obj.addEvent)) state.events.push(obj.addEvent);
         if (obj.addNpc) {
@@ -1317,7 +1264,7 @@
       function advanceToEra(targetEra) {
         state.eraNum = targetEra;
         state.era = ERAS[targetEra].name;
-        const defaultLoc = targetEra === 2 ? 'jiaxing_inn' : 'zhongnan_gumu';
+        const defaultLoc = targetEra === 2 ? 'jiaxing_street' : 'zhongnan_inn';
         state.events.push(`歲月流轉：進入【${state.era}】。`);
         showToast(`已步入 ${state.era}`);
         enterLocation(defaultLoc, true);
@@ -1329,14 +1276,14 @@
       }
 
       async function runAIStory(actionText, mode) {
-        const prompt = `你是繁體中文武俠文字RPG《射鳥風雲錄》的說書人，背景依時間順序橫跨射鳥前傳、正傳與後傳（主要人物：郭靖、黃蓉、丘處機、洪七公、黃藥師、歐陽鋒、歐陽克、楊康、梅超風、王重陽、曲三、楊過、小龍女、李莫愁、金輪法王、郭襄、一燈、周伯通）。
-主角：${state.gender}「${state.name}」，時代：${state.era}，當前地區：${state.location}，境界：${computeRealm(state.power)}（修為 ${state.power}、俠義 ${state.karma}、軍功 ${state.merit}）。
-已完成因果標記：${state.flags.join(', ') || '無'}。
+        const prompt = `你是繁體中文武俠文字RPG《射鳥風雲錄》的說書人（主要人物：郭靖、黃蓉、丘處機、洪七公、黃藥師、歐陽鋒、歐陽克、楊康、梅超風、王重陽、曲三、楊過、小龍女、李莫愁、金輪法王、郭襄、一燈、周伯通）。
+主角：${state.gender}「${state.name}」，時代：${state.era}，當前城鎮：${state.location}，境界：${computeRealm(state.power)}（修為 ${state.power}、俠義 ${state.karma}、惡值 ${state.infamy}）。
+人物信任值：${JSON.stringify(state.npcTrust || {})}。已完成標記：${state.flags.join(', ') || '無'}。
 最近劇情：${state.history.slice(-2).map((h) => h.text).join('\n')}
 玩家當下行動（模式：${mode}）：${actionText}
 
-請只針對眼前當下處境寫 130~200 字後續（不要突然跳過十幾年），並反映過往因果如何影響眼前局勢，嚴格回傳 JSON（無 markdown）：
-{"location":"當前地點","story":"劇情內容","powerDelta":5,"karmaDelta":0,"meritDelta":0,"choices":["當下選項1","當下選項2","當下選項3"]}`;
+請根據玩家所在的城鎮與過往信任/俠義/惡值，寫一段自然且合乎邏輯的 130~200 字市井或江湖後續（不要強硬塞主線或跳年代），嚴格回傳 JSON（無 markdown）：
+{"location":"當前地點","story":"劇情內容","powerDelta":4,"karmaDelta":0,"infamyDelta":0,"choices":["當下選項1","當下選項2","當下選項3"]}`;
 
         const res = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`,
@@ -1413,9 +1360,9 @@
               nextText = aiRes.story;
               if (aiRes.powerDelta) state.power += Number(aiRes.powerDelta) || 0;
               if (aiRes.karmaDelta) state.karma += Number(aiRes.karmaDelta) || 0;
-              if (aiRes.meritDelta) state.merit += Number(aiRes.meritDelta) || 0;
+              if (aiRes.infamyDelta) state.infamy += Number(aiRes.infamyDelta) || 0;
               nextChoices = (aiRes.choices || []).slice(0, 4).map((t) => ({ text: t }));
-              nextChoices.push({ text: '打開江湖輿圖，前往其他地區', openMap: true });
+              nextChoices.push({ text: '打開江湖輿圖，前往其他城鎮', openMap: true });
             } catch (err) {
               console.warn('AI fallback triggered', err);
             }
@@ -1490,7 +1437,6 @@
         } else {
           advBox.classList.add('hidden');
         }
-
         el('modal-map').classList.remove('hidden');
       }
 
@@ -1505,7 +1451,8 @@
         state.turn = 1;
         state.power = 10 + state.stats.str * 2 + state.stats.int * 2;
         state.karma = 0;
-        state.merit = 0;
+        state.infamy = 0;
+        state.npcTrust = {};
         state.flags = [];
         state.rewardCounts = {};
         state.dailyTrainCounts = {};
@@ -1513,8 +1460,8 @@
         state.npcs = [];
         state.events = [];
 
-        const firstScene = resolveLocationScene('niujia_tavern', state);
-        state.locationId = 'niujia_tavern';
+        const firstScene = resolveLocationScene('linan_market', state);
+        state.locationId = 'linan_market';
         state.location = firstScene.locName;
         applyOutcomeModifiers(firstScene);
         const introPrefix = state.origin ? `【身世命格】${state.origin}\n\n` : '';
@@ -1545,13 +1492,13 @@
         bodyEl.innerHTML = '';
 
         if (type === 'status') {
-          titleEl.textContent = '📊 角色成長與因果總覽';
+          titleEl.textContent = '📊 角色成長與聲望';
           bodyEl.innerHTML = `
             <div class="elevated-surface rounded-xl p-3.5 space-y-2">
               <div class="flex justify-between"><span class="muted-text">當前時代</span><span class="font-bold accent-text">${state.era}</span></div>
               <div class="flex justify-between"><span class="muted-text">武學境界</span><span class="font-bold">${computeRealm(state.power)}（修為 ${state.power}）</span></div>
-              <div class="flex justify-between"><span class="muted-text">江湖俠義</span><span class="font-bold">${state.karma}</span></div>
-              <div class="flex justify-between"><span class="muted-text">襄陽軍功</span><span class="font-bold">${state.merit}</span></div>
+              <div class="flex justify-between"><span class="muted-text">江湖俠義</span><span class="font-bold text-emerald-400">${state.karma}</span></div>
+              <div class="flex justify-between"><span class="muted-text">江湖惡值</span><span class="font-bold text-rose-400">${state.infamy}</span></div>
               <div class="pt-2 border-t grid grid-cols-4 gap-2 text-center" style="border-color: var(--border-color);">
                 <div><div class="muted-text">膂力</div><div class="font-bold accent-text">${state.stats.str}</div></div>
                 <div><div class="muted-text">悟性</div><div class="font-bold accent-text">${state.stats.int}</div></div>
@@ -1560,8 +1507,8 @@
               </div>
             </div>
             <div class="elevated-surface rounded-xl p-3 space-y-1">
-              <div class="font-bold accent-text">✨ 悟性參悟與獎勵次數機制</div>
-              <div class="muted-text">目前悟性 <strong>${state.stats.int}</strong>：每處秘境每日最多可觸發 <strong>${getIntTrainCap(state.stats.int)}</strong> 次修為加持（每日 00:00 刷新，系統上限 5 次），每次額外獲得 +${state.stats.int * 2} 點修為；道具檢取為永久次數上限。</div>
+              <div class="font-bold accent-text">✨ 悟性參悟與獎勵次數</div>
+              <div class="muted-text">目前悟性 <strong>${state.stats.int}</strong>：每處秘境每日最多可參悟 <strong>${getIntTrainCap(state.stats.int)}</strong> 次（每日 00:00 刷新，系統上限 5 次）。</div>
             </div>`;
         } else if (type === 'bag') {
           titleEl.textContent = '🎒 背包與行囊（查閱不扣真氣）';
@@ -1600,13 +1547,18 @@
             bodyEl.appendChild(row);
           });
         } else if (type === 'npcs') {
-          titleEl.textContent = '👥 江湖人物誌';
-          state.npcs.forEach((n) => {
-            const row = document.createElement('div');
-            row.className = 'elevated-surface rounded-xl p-3 space-y-1';
-            row.innerHTML = `<div class="flex justify-between"><span class="font-bold accent-text">${n.name}（${n.role}）</span><span class="muted-text">${n.relation}</span></div><div class="muted-text">${n.desc}</div>`;
-            bodyEl.appendChild(row);
-          });
+          titleEl.textContent = '👥 人物誌與信任值';
+          if (state.npcs.length === 0) {
+            bodyEl.innerHTML = '<p class="muted-text py-4 text-center">你尚未在城鎮中結識江湖要角。</p>';
+          } else {
+            state.npcs.forEach((n) => {
+              const t = getTrust(state, n.name);
+              const row = document.createElement('div');
+              row.className = 'elevated-surface rounded-xl p-3 space-y-1';
+              row.innerHTML = `<div class="flex justify-between"><span class="font-bold accent-text">${n.name}（${n.role}）</span><span class="px-2 py-0.5 rounded-full elevated-surface">信任值：${t}</span></div><div class="muted-text">${n.desc}</div>`;
+              bodyEl.appendChild(row);
+            });
+          }
         } else if (type === 'events') {
           titleEl.textContent = '📖 已完成因果與大事記';
           state.events.forEach((ev) => {
@@ -1809,6 +1761,7 @@
       loadState();
       applyThemeAndFont();
       processQiRegen();
+      processDailyTrainReset();
       updateQiUI();
       if (state.started) showPlayScreen();
       setInterval(updateQiUI, 1000);
