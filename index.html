@@ -416,6 +416,18 @@
         <button type="button" id="btn-save-api-key" class="w-full py-1.5 rounded-lg text-xs font-medium accent-soft-bg cursor-pointer">儲存金鑰設定</button>
       </div>
 
+      <div class="elevated-surface rounded-xl p-3.5 space-y-2">
+        <div class="text-xs font-bold accent-text">💾 本地存檔備份與版本遷移</div>
+        <p class="text-[11px] muted-text">
+          同網址更新版本會自動繼承本地紀錄；若要跨裝置或大改版保險起見，可匯出 JSON 存檔備份。
+        </p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btn-export-save" class="py-2 rounded-lg text-xs font-medium accent-soft-bg cursor-pointer">📤 匯出存檔</button>
+          <button type="button" id="btn-import-save" class="py-2 rounded-lg text-xs font-medium btn-choice cursor-pointer">📥 匯入存檔</button>
+        </div>
+        <input id="input-import-file" type="file" accept=".json,application/json" class="hidden" />
+      </div>
+
       <div class="pt-2 border-t space-y-2" style="border-color: var(--border-color);">
         <button type="button" id="btn-reset-game" class="w-full py-2.5 rounded-xl text-xs font-medium border border-red-500/50 text-red-400 hover:bg-red-500/10 cursor-pointer">
           ☠️ 兵解輪迴（刪除當前進度重來）
@@ -429,7 +441,8 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'sheniao_rpg_timeline_v3';
+      const STORAGE_KEY = 'sheniao_rpg_save_main';
+      const LEGACY_STORAGE_KEYS = ['sheniao_rpg_timeline_v3', 'sheniao_rpg_v2', 'blade_rpg_shediao_v2'];
       const REGEN_INTERVAL_MS = 60000;
       const REGEN_CAP = 40;
       const RANDOM_NAMES = ['沈硯', '林清晏', '顧長卿', '陸離', '蘇晚晴', '葉孤鴻', '謝無咎', '楚千秋', '江晚吟', '蕭寒'];
@@ -467,6 +480,35 @@
         if (power >= 55) return '名動一方';
         if (power >= 28) return '略有小成';
         return '初入江湖';
+      }
+
+      // 依悟性高低決定單處參悟可觸發次數（最低 2 次，最高封頂 5 次）
+      function getIntTrainCap(intVal) {
+        return Math.min(5, Math.max(2, (intVal || 1) + 1));
+      }
+
+      function getTodayKey() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getChoiceLimitInfo(c, s) {
+        if (c.trainKey) {
+          const daily = s.dailyTrainCounts || {};
+          const cap = getIntTrainCap(s.stats.int);
+          const used = daily[c.trainKey] || 0;
+          return { key: c.trainKey, used, cap, exhausted: used >= cap, isTrain: true };
+        }
+        if (c.rewardKey) {
+          const counts = s.rewardCounts || {};
+          const cap = c.rewardLimit || 1;
+          const used = counts[c.rewardKey] || 0;
+          return { key: c.rewardKey, used, cap, exhausted: used >= cap, isTrain: false };
+        }
+        return null;
       }
 
       function evaluateEnding(s) {
@@ -560,7 +602,7 @@
                 locName: '臨安・牛家村曲四酒館（十餘年後）',
                 text: `十餘載過去，曲四酒館已成斷壁殘垣，蛛網滿樑。你憑著當年記下的桃花島八卦暗號，輕輕轉動牆角一塊青磚——暗格竟再度彈開！裡面靜靜躺著當年未曾帶走的《武穆遺書》兵法線索與二十兩黃金。`,
                 choices: [
-                  { text: '記下兵法線索並收起盤纏（修為+15、軍功+10、銀兩+20）', next: 'scene_revisit_niujia_reward', powerDelta: 15, meritDelta: 10, silverDelta: 20, flag: 'got_wumu_clue' },
+                  { text: '記下兵法線索並收起盤纏（修為+15、軍功+10、銀兩+20）', next: 'scene_revisit_niujia_reward', powerDelta: 15, meritDelta: 10, silverDelta: 20, flag: 'got_wumu_clue', rewardKey: 'revisit_niujia_gold', rewardLimit: 1 },
                   { text: '將暗格恢復原狀，動身前往嘉興醉仙樓', moveTo: 'jiaxing_inn' }
                 ]
               };
@@ -592,7 +634,7 @@
             locName: '牛家村・雪夜松林',
             text: `松林積雪已被先前激戰踩亂，金兵早已退去。你在雪松下撿到一枚丘處玄遺落的「全真玉牌」，日後在江南或許用得上。`,
             choices: [
-              { text: '收好全真玉牌，打開輿圖前往下一處', openMap: true, flag: 'has_quanzhen_token' }
+              { text: '檢起雪地裡的全真玉牌，打開輿圖前往下一處', openMap: true, flag: 'has_quanzhen_token', rewardKey: 'pine_quanzhen_token', rewardLimit: 1 }
             ]
           };
         }
@@ -602,7 +644,7 @@
             locName: '華山・初論劍石坪',
             text: `寒風掠過華山石坪，石壁上還留著當年「王重雲」與四絕交手時劈出的深邃劍痕。你站在劍痕前，體內微弱的內息似乎受到牽引。`,
             choices: [
-              { text: '凝神觀摩石壁劍痕，演練基礎劍步（修為+12）', next: 'scene_huashan_train', powerDelta: 12 },
+              { text: '凝神觀摩石壁劍痕，以悟性推演劍步（修為加成）', next: 'scene_huashan_train', powerDelta: 8, trainKey: 'train_huashan_first' },
               { text: '在石坪避風處盤膝吐納，恢復氣血（氣血+20）', next: 'scene_tavern_rest', hpDelta: 20 },
               { text: '動身前往塞外大漠或牛家村', openMap: true }
             ]
@@ -683,7 +725,7 @@
             text: `破廟裡火光噼啪，九指神丐「洪九公」正捧著叫化雞大快朵頤。見你進門，他上下打量了一番：「${has('saved_guoqin_desert') ? '喔！你就是青兒常掛在嘴邊的救命恩人？' : '這小娃娃根骨倒還湊合！'}想學老叫化的功夫，拿好酒或真本事來換！」`,
             choices: [
               { text: '花十兩銀子買上好女兒紅孝敬洪九公（銀兩-10、修為+18、獲降龍掌前三式）', next: 'scene_temple_learn', silverDelta: -10, powerDelta: 18, addSkill: { name: '降龍十八掌（前三式）', type: '武學', realm: '略有小成' } },
-              { text: '請教洪九公如何化解西毒蛤蟆功的霸道勁力（修為+12）', next: 'scene_temple_advice', powerDelta: 12 },
+              { text: '請教洪九公拆招心法並反覆演練（修為依悟性加成）', next: 'scene_temple_advice', powerDelta: 8, trainKey: 'train_temple_hong' },
               { text: '告辭破廟，前往其他地區', openMap: true }
             ],
             addNpc: [
@@ -699,7 +741,7 @@
               text: `你循著牛家村密室領悟的五行方位，竟毫無阻礙地穿過桃花迷陣！「黃藥士」站在試劍亭前微露驚訝：「你竟破得了我徒兒曲四留下的暗算陣法？看來確有幾分門道。」`,
               choices: [
                 { text: '向黃藥士請教「彈指神通」發勁法門（修為+18、獲武學）', next: 'scene_peach_master', powerDelta: 18, addSkill: { name: '彈指神通（心法）', type: '武學', realm: '略有小成' } },
-                { text: '與黃藥士對弈一局，探討天下武學與音律（悟性+1、修為+10）', next: 'scene_peach_master', intDelta: 1, powerDelta: 10 }
+                { text: '與黃藥士對弈參悟奇門音律（修為依悟性加成）', next: 'scene_peach_master', powerDelta: 8, trainKey: 'train_peach_chess' }
               ],
               addNpc: [
                 { name: '黃藥士', role: '東海桃花島主', desc: '孤傲博學，見你通曉其門下陣法，對你頗為青眼。', relation: '認可' }
@@ -754,7 +796,7 @@
             locName: '深谷・獨孤劍塚',
             text: `山洪奔騰如雷，一隻巨雕伴著斷臂的「楊越」在激流中練劍。你望著石壁上「重劍無鋒，大巧不工」八個字，心中震動不已。`,
             choices: [
-              { text: '隨楊越在山洪中演練重劍心法（修為+22、膂力+1、獲重劍意）', next: 'scene_sword_tomb_done', powerDelta: 22, strDelta: 1, hpDelta: -10, addSkill: { name: '玄鐵重劍意', type: '武學', realm: '登峰造極' } },
+              { text: '隨楊越在山洪中演練重劍心法（修為依悟性加成、獲重劍意）', next: 'scene_sword_tomb_done', powerDelta: 12, hpDelta: -10, trainKey: 'train_sword_tomb', addSkill: { name: '玄鐵重劍意', type: '武學', realm: '登峰造極' } },
               { text: '邀楊越立刻趕赴襄陽城救援郭青夫婦', moveTo: 'xiangyang_gate' }
             ]
           };
@@ -765,7 +807,7 @@
             locName: '絕情谷・斷腸崖',
             text: `雲海翻湧，斷腸崖壁上刻著「十六年後，在此相會」八字。你在崖縫石洞發現一瓶珍貴的「玉蜂漿」與一株斷腸草。`,
             choices: [
-              { text: '收好玉蜂漿並留信指引楊越與小嵐女重逢（俠義+15、氣血+20）', next: 'scene_cliff_done', karmaDelta: 15, hpDelta: 20, powerDelta: 10 },
+              { text: '檢取石洞玉蜂漿並留信指引楊越與小嵐女（俠義+15、氣血+20）', next: 'scene_cliff_done', karmaDelta: 15, hpDelta: 20, powerDelta: 10, rewardKey: 'cliff_honey_pick', rewardLimit: 2 },
               { text: '吞服玉蜂漿自行療傷（氣血+30、修為+12）', next: 'scene_cliff_done', hpDelta: 30, powerDelta: 12 }
             ]
           };
@@ -816,7 +858,7 @@
           text: () => `你趁亂掃了一眼牆面暗格，只見八卦方位中「坎位」微凹。曲四恰好抬眼看了你一下，低聲道：「外頭兵荒馬亂，少俠眼神倒尖。」`,
           choices: [
             { text: '記下方位並順手替曲四擋開一名破門的金兵（俠義+6、修為+6）', next: 'scene_pine_rescue', flag: 'helped_qiu_snow', karmaDelta: 6, powerDelta: 6 },
-            { text: '趁曲四不備，從櫃檯暗抽一袋碎銀後溜出後門（銀兩+15、俠義-8）', next: 'scene_tavern_stole', flag: 'stole_silver_tavern', silverDelta: 15, karmaDelta: -8 }
+            { text: '趁曲四不備，從櫃檯暗抽一袋碎銀後溜出後門（銀兩+15、俠義-8）', next: 'scene_tavern_stole', flag: 'stole_silver_tavern', silverDelta: 15, karmaDelta: -8, rewardKey: 'tavern_steal_silver', rewardLimit: 1 }
           ]
         },
         scene_tavern_listen: {
@@ -952,6 +994,7 @@
         scene_gumu_inside: {
           text: () => `古墓密室寒玉床上寒氣逼人，你在小嵐女默許下調息一週天，內力愈發精純，並記下了幾式《玉女素心劍》的靈動劍訣。`,
           choices: [
+            { text: '留在寒玉床再參悟《玉女心經》內息（修為依悟性加成）', next: 'scene_gumu_inside', powerDelta: 9, hpDelta: 10, trainKey: 'train_gumu_jadebed' },
             { text: '前往深谷獨孤劍塚觀摩重劍', moveTo: 'sword_tomb' },
             { text: '直奔襄陽城北門支援郭青夫婦', moveTo: 'xiangyang_gate' },
             { text: '打開輿圖選擇其他地區', openMap: true }
@@ -993,7 +1036,7 @@
           text: `${prefix}周遭江湖人物對你的舉動各自有了盤算，你的實戰應變與名聲也隨之增長。接下來你可以繼續在眼前推進，或開啟輿圖前往其他地區觸發事件。`,
           choices: [
             { text: '打開江湖輿圖，前往其他地區觸發劇情', openMap: true, powerDelta: 6 },
-            { text: '就地調息整理方才的收穫（修為+5、氣血+10）', next: 'scene_tavern_rest', powerDelta: 5, hpDelta: 10 }
+            { text: '就地調息整理方才的收穫（修為依悟性加成、氣血+10）', next: 'scene_tavern_rest', powerDelta: 4, hpDelta: 10, trainKey: 'train_general_rest' }
           ]
         };
       }
@@ -1011,6 +1054,9 @@
         karma: 0,
         merit: 0,
         flags: [],
+        rewardCounts: {},
+        dailyTrainCounts: {},
+        lastTrainResetDay: getTodayKey(),
         qi: 40,
         unlimitedQi: false,
         lastRegenAt: Date.now(),
@@ -1044,9 +1090,29 @@
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          let raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            for (const oldKey of LEGACY_STORAGE_KEYS) {
+              const legacy = localStorage.getItem(oldKey);
+              if (legacy) {
+                raw = legacy;
+                localStorage.setItem(STORAGE_KEY, legacy);
+                break;
+              }
+            }
+          }
           if (raw) state = Object.assign({}, state, JSON.parse(raw));
         } catch (e) {}
+      }
+
+      function processDailyTrainReset() {
+        const today = getTodayKey();
+        if (state.lastTrainResetDay !== today) {
+          state.dailyTrainCounts = {};
+          state.lastTrainResetDay = today;
+          saveState();
+          if (state.started) renderChoices();
+        }
       }
 
       function saveState() {
@@ -1083,6 +1149,7 @@
 
       function updateQiUI() {
         processQiRegen();
+        processDailyTrainReset();
         if (state.unlimitedQi) {
           el('qi-display').textContent = '∞ 無限';
           el('qi-timer-badge').textContent = '管理員';
@@ -1141,9 +1208,19 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           const lockedByInt = c.reqInt && state.stats.int < c.reqInt;
-          btn.disabled = !!lockedByInt;
+          const limitInfo = getChoiceLimitInfo(c, state);
+          const lockedByLimit = limitInfo && limitInfo.exhausted;
+          btn.disabled = !!(lockedByInt || lockedByLimit);
           btn.className = 'btn-choice w-full text-left px-3.5 py-2.5 rounded-xl text-sm flex items-start gap-2.5 cursor-pointer';
-          const label = lockedByInt ? `${c.text}（悟性不足 ${c.reqInt}）` : (c.text || c);
+          let label = c.text || c;
+          if (lockedByInt) {
+            label = `${label}（悟性不足 ${c.reqInt}）`;
+          } else if (limitInfo) {
+            const tag = limitInfo.isTrain ? '今日參悟' : '已檢取';
+            label = lockedByLimit
+              ? `${label}（已達${tag}上限 ${limitInfo.used}/${limitInfo.cap}${limitInfo.isTrain ? '・明日刷新' : ''}）`
+              : `${label} [${tag} ${limitInfo.used}/${limitInfo.cap}]`;
+          }
           btn.innerHTML = `<span class="font-bold accent-text shrink-0">${idx + 1}.</span><span>${label}</span>`;
           btn.addEventListener('click', () => handleChoice(idx));
           panel.appendChild(btn);
@@ -1186,7 +1263,27 @@
         if (!obj) return;
         if (obj.hpDelta) state.hp = Math.max(1, Math.min(state.maxHp, state.hp + obj.hpDelta));
         if (obj.silverDelta) state.silver = Math.max(0, state.silver + obj.silverDelta);
-        if (obj.powerDelta) state.power = Math.max(0, state.power + obj.powerDelta);
+        const limitInfo = getChoiceLimitInfo(obj, state);
+        if (limitInfo) {
+          if (limitInfo.exhausted) {
+            showToast(limitInfo.isTrain ? '此處悟性參悟已達上限，無法再獲修為' : '此處道具獎勵已領取完畢');
+            return;
+          }
+          if (limitInfo.isTrain) {
+            state.dailyTrainCounts = state.dailyTrainCounts || {};
+            state.dailyTrainCounts[limitInfo.key] = limitInfo.used + 1;
+            const intBonus = (state.stats.int || 1) * 2;
+            const totalGain = (obj.powerDelta || 0) + intBonus;
+            state.power = Math.max(0, state.power + totalGain);
+            showToast(`✨ 悟性 ${state.stats.int} 加持：修為 +${totalGain}（${limitInfo.used + 1}/${limitInfo.cap} 次）`);
+          } else {
+            state.rewardCounts = state.rewardCounts || {};
+            state.rewardCounts[limitInfo.key] = limitInfo.used + 1;
+            if (obj.powerDelta) state.power = Math.max(0, state.power + obj.powerDelta);
+          }
+        } else if (obj.powerDelta) {
+          state.power = Math.max(0, state.power + obj.powerDelta);
+        }
         if (obj.karmaDelta) state.karma += obj.karmaDelta;
         if (obj.meritDelta) state.merit += obj.meritDelta;
         if (obj.intDelta) state.stats.int += obj.intDelta;
@@ -1410,6 +1507,9 @@
         state.karma = 0;
         state.merit = 0;
         state.flags = [];
+        state.rewardCounts = {};
+        state.dailyTrainCounts = {};
+        state.lastTrainResetDay = getTodayKey();
         state.npcs = [];
         state.events = [];
 
@@ -1458,6 +1558,10 @@
                 <div><div class="muted-text">福緣</div><div class="font-bold accent-text">${state.stats.luck}</div></div>
                 <div><div class="muted-text">魅力</div><div class="font-bold accent-text">${state.stats.cha}</div></div>
               </div>
+            </div>
+            <div class="elevated-surface rounded-xl p-3 space-y-1">
+              <div class="font-bold accent-text">✨ 悟性參悟與獎勵次數機制</div>
+              <div class="muted-text">目前悟性 <strong>${state.stats.int}</strong>：每處秘境每日最多可觸發 <strong>${getIntTrainCap(state.stats.int)}</strong> 次修為加持（每日 00:00 刷新，系統上限 5 次），每次額外獲得 +${state.stats.int * 2} 點修為；道具檢取為永久次數上限。</div>
             </div>`;
         } else if (type === 'bag') {
           titleEl.textContent = '🎒 背包與行囊（查閱不扣真氣）';
@@ -1653,6 +1757,53 @@
       el('btn-reset-game').addEventListener('click', () => {
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         location.reload();
+      });
+
+      el('btn-export-save').addEventListener('click', () => {
+        try {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `sheniao_save_${state.name || 'player'}_${getTodayKey()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('✅ 已匯出本地存檔 (.json)');
+        } catch (e) {
+          showToast('匯出失敗');
+        }
+      });
+
+      el('btn-import-save').addEventListener('click', () => {
+        el('input-import-file').click();
+      });
+
+      el('input-import-file').addEventListener('change', (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (!imported || typeof imported !== 'object' || !('qi' in imported)) {
+              return showToast('存檔格式不正確');
+            }
+            state = Object.assign({}, state, imported);
+            saveState();
+            applyThemeAndFont();
+            processDailyTrainReset();
+            updateQiUI();
+            if (state.started) showPlayScreen();
+            el('modal-settings').classList.add('hidden');
+            showToast('✅ 已成功匯入本地存檔！');
+          } catch (err) {
+            showToast('存檔讀取失敗，請確認檔案為有效的 JSON');
+          }
+        };
+        reader.readAsText(file);
+        ev.target.value = '';
       });
 
       loadState();
