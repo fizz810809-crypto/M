@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>刀鋒BLADE｜射雕風雲錄・文字武俠RPG</title>
+  <title>射鳥風雲錄｜文字武俠RPG</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     :root {
@@ -117,15 +117,15 @@
     <!-- Top Marquee (江湖走馬燈) -->
     <div id="marquee-bar" class="w-full overflow-hidden py-1.5 px-3 text-xs border-b" style="border-color: var(--border-color); background-color: var(--bg-card);">
       <div class="marquee-track accent-text">
-        ❄️ 射雕前傳：牛家村風雪驚變，丘處玄立下十八年之約 ✦ 🦅 射雕正傳：嘉興醉仙樓遇郭青、黃絨，北丐洪九公現身破廟 ✦ ⚔️ 射雕後傳：終南山古墓楊越與小嵐女聯手，襄陽城頭共抗金輪法皇 ✦ 🎁 兌換碼「123456」可啟用無限真氣
+        ❄️ 射鳥前傳：牛家村風雪驚變，丘處玄立下十八年之約 ✦ 🦅 射鳥正傳：嘉興醉仙樓遇郭青、黃絨，北丐洪九公現身破廟 ✦ ⚔️ 射鳥後傳：終南山古墓楊越與小嵐女聯手，襄陽城頭共抗金輪法皇 ✦ 🎁 兌換碼「123456」可啟用無限真氣
       </div>
     </div>
 
     <!-- Header -->
     <header class="sticky top-0 z-30 backdrop-blur-md px-4 py-2.5 flex items-center justify-between border-b" style="border-color: var(--border-color); background-color: var(--bg-main);">
       <div class="flex items-center gap-2.5">
-        <span class="text-lg font-bold tracking-wider accent-text">刀鋒 BLADE</span>
-        <span id="header-badge" class="text-[11px] px-2 py-0.5 rounded-full elevated-surface muted-text hidden sm:inline-block">射雕風雲錄</span>
+        <span class="text-lg font-bold tracking-wider accent-text">射鳥風雲錄</span>
+        <span id="header-badge" class="text-[11px] px-2 py-0.5 rounded-full elevated-surface muted-text hidden sm:inline-block">文字武俠RPG</span>
       </div>
       <div class="flex items-center gap-2">
         <button id="btn-qi-modal" class="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium accent-soft-bg cursor-pointer" title="點擊查看真氣回復與輸入兌換碼">
@@ -148,7 +148,7 @@
         <div class="text-center mb-5">
           <div class="text-xs tracking-widest uppercase muted-text mb-1">第 1 步 / 共 1 步・踏入江湖</div>
           <h1 class="text-2xl font-bold accent-text mb-2">建立名號</h1>
-          <p class="text-xs muted-text">橫跨射雕「前傳 ➔ 正傳 ➔ 後傳」三代江湖。你的選擇將決定武學成長、主支線走向與最終結局。</p>
+          <p class="text-xs muted-text">橫跨射鳥「前傳 ➔ 正傳 ➔ 後傳」三代江湖。你的選擇將決定武學成長、主支線走向與最終結局。</p>
         </div>
 
         <div class="space-y-4">
@@ -156,10 +156,10 @@
           <div>
             <label class="block text-xs font-medium muted-text mb-1.5">起始時代（貫穿前傳・正傳・後傳主支線）</label>
             <select id="select-world-mode" class="w-full px-3.5 py-2.5 rounded-xl text-sm elevated-surface focus:outline-none cursor-pointer" style="color: var(--text-main);">
-              <option value="shediao_pre">❄️ 射雕前傳起手（牛家村風雪夜 ➔ 一路歷經正傳與後傳）</option>
-              <option value="shediao">🦅 射雕正傳起手（嘉興醉仙樓・郭青黃絨 ➔ 直通後傳）</option>
-              <option value="shediao_seq">⚔️ 射雕後傳起手（終南山古墓・楊越小嵐女・襄陽大戰）</option>
-              <option value="classic">🗡️ 快意江湖原味（濃霧山林篝火・可隨時切入射雕線）</option>
+              <option value="shediao_pre">❄️ 射鳥前傳起手（牛家村風雪夜 ➔ 一路歷經正傳與後傳）</option>
+              <option value="shediao">🦅 射鳥正傳起手（嘉興醉仙樓・郭青黃絨 ➔ 直通後傳）</option>
+              <option value="shediao_seq">⚔️ 射鳥後傳起手（終南山古墓・楊越小嵐女・襄陽大戰）</option>
+              <option value="classic">🗡️ 快意江湖原味（濃霧山林篝火・可隨時切入射鳥線）</option>
             </select>
           </div>
 
@@ -341,7 +341,7 @@
           <button type="button" id="btn-redeem" class="px-4 py-2 rounded-xl text-xs font-bold accent-bg cursor-pointer whitespace-nowrap">兌換</button>
         </div>
         <p class="text-[11px] muted-text">
-          提示：管理員代碼 <code class="px-1.5 py-0.5 rounded elevated-surface accent-text">123456</code> 可開啟「無限真氣模式」；禮包碼 <code class="px-1.5 py-0.5 rounded elevated-surface">BLADE888</code> 送 100 永久真氣。
+          提示：管理員代碼 <code class="px-1.5 py-0.5 rounded elevated-surface accent-text">123456</code> 可開啟「無限真氣模式」；禮包碼 <code class="px-1.5 py-0.5 rounded elevated-surface">SHENIAO888</code> 送 100 永久真氣。
         </p>
       </div>
 
@@ -397,7 +397,7 @@
       <div class="elevated-surface rounded-xl p-3.5 space-y-2">
         <div class="text-xs font-bold accent-text">🧠 進階：自備 AI 金鑰推演（選填）</div>
         <p class="text-[11px] muted-text">
-          預設使用內建「射雕前傳 ➔ 正傳 ➔ 後傳」完整主支線劇本；若填入你自己的 Gemini API Key，打字與意念會結合你當下的修為、俠義與主支線進度即時推演！
+          預設使用內建「射鳥前傳 ➔ 正傳 ➔ 後傳」完整主支線劇本；若填入你自己的 Gemini API Key，打字與意念會結合你當下的修為、俠義與主支線進度即時推演！
         </p>
         <input id="input-api-key" type="password" class="w-full px-3 py-2 rounded-lg text-xs card-surface focus:outline-none" style="color: var(--text-main);" placeholder="貼上 Gemini API Key（留空則使用內建劇本）" />
         <button type="button" id="btn-save-api-key" class="w-full py-1.5 rounded-lg text-xs font-medium accent-soft-bg cursor-pointer">儲存金鑰設定</button>
@@ -416,7 +416,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'blade_rpg_shediao_v2';
+      const STORAGE_KEY = 'sheniao_rpg_v2';
       const REGEN_INTERVAL_MS = 60000;
       const REGEN_CAP = 40;
       const RANDOM_NAMES = ['沈硯', '林清晏', '顧長卿', '陸離', '蘇晚晴', '葉孤鴻', '謝無咎', '楚千秋', '江晚吟', '蕭寒'];
@@ -458,11 +458,11 @@
         }
         return {
           title: '🍃 結局五：【浪跡天涯・布衣俠影】',
-          summary: `你親歷了射雕三代江湖的悲歡離合，見證英雄起落與時代更迭。最終你收起長劍，留下一段無名傳說，踏入茫茫煙塵之中。`
+          summary: `你親歷了射鳥三代江湖的悲歡離合，見證英雄起落與時代更迭。最終你收起長劍，留下一段無名傳說，踏入茫茫煙塵之中。`
         };
       }
 
-      // 射雕前傳 ➔ 正傳 ➔ 後傳（含主線與支線）完整劇本網
+      // 射鳥前傳 ➔ 正傳 ➔ 後傳（含主線與支線）完整劇本網
       const STORY_NODES = {
         // ===== 原味開局（可隨時切入前傳/正傳） =====
         classic_start: {
@@ -472,16 +472,16 @@
           text: () =>
             `你醒在一片濃霧的山林裡。不遠處燃著一堆將熄未熄的篝火，火旁坐著三個陌生人：抱著斷鞘長刀的灰衣漢子、轉著銅錢的青衫書生，以及撥弄火炭的斗篷老嫗。\n\n你摸了摸腰間，只剩一面刻著「牛家村」或「嘉興」字樣的微溫木牌。`,
           choices: [
-            { text: '向三人打聽「牛家村」與全真教消息（切入射雕前傳主線）', next: 'shediao_pre_start', powerDelta: 5 },
-            { text: '趁夜趕往「嘉興醉仙樓」見識江南群雄（切入射雕正傳主線）', next: 'shediao_start', powerDelta: 5 },
+            { text: '向三人打聽「牛家村」與全真教消息（切入射鳥前傳主線）', next: 'shediao_pre_start', powerDelta: 5 },
+            { text: '趁夜趕往「嘉興醉仙樓」見識江南群雄（切入射鳥正傳主線）', next: 'shediao_start', powerDelta: 5 },
             { text: '先在篝火旁調息運功，穩固自身氣血與修為', next: 'classic_train', powerDelta: 8, hpDelta: 10 },
             { text: '向青衫書生買一份江湖最新情報（-5 銀兩）', next: 'shediao_start', silverDelta: -5, karmaDelta: 3 },
-            { text: '檢查行囊木牌後獨自往終南山方向行去（切入射雕後傳）', next: 'shediao_seq_start', powerDelta: 5 }
+            { text: '檢查行囊木牌後獨自往終南山方向行去（切入射鳥後傳）', next: 'shediao_seq_start', powerDelta: 5 }
           ],
           addNpc: [
             { name: '灰衣刀客', role: '山林過客', desc: '沉默寡言，刀法深沉，似知曉江南諸多秘辛。', relation: '陌生' }
           ],
-          addEvent: '序章：濃霧山林醒來，獲得通往射雕江湖的線索。'
+          addEvent: '序章：濃霧山林醒來，獲得通往射鳥江湖的線索。'
         },
         classic_train: {
           era: '江湖序章',
@@ -490,13 +490,13 @@
           text: () =>
             `你依照體內殘存的吐納法門運轉一個周天，頓覺四肢百骸暖流湧動，武學修為微有精進。山霧散盡，遠方傳來馬蹄與鐘聲。`,
           choices: [
-            { text: '循馬蹄聲前往臨安牛家村（進入射雕前傳）', next: 'shediao_pre_start', powerDelta: 5 },
-            { text: '南下嘉興醉仙樓（進入射雕正傳）', next: 'shediao_start', powerDelta: 5 },
-            { text: '直奔終南山重陽宮（進入射雕後傳）', next: 'shediao_seq_start', powerDelta: 5 }
+            { text: '循馬蹄聲前往臨安牛家村（進入射鳥前傳）', next: 'shediao_pre_start', powerDelta: 5 },
+            { text: '南下嘉興醉仙樓（進入射鳥正傳）', next: 'shediao_start', powerDelta: 5 },
+            { text: '直奔終南山重陽宮（進入射鳥後傳）', next: 'shediao_seq_start', powerDelta: 5 }
           ]
         },
 
-        // ===== 第一部：射雕前傳（牛家村・華山初論劍・大漠風雲） =====
+        // ===== 第一部：射鳥前傳（牛家村・華山初論劍・大漠風雲） =====
         shediao_pre_start: {
           era: '前傳・風雲初起',
           branch: '前傳主線',
@@ -560,7 +560,7 @@
           addEvent: '前傳終章：塞外大漠相助少年郭青，十八年之約將至。'
         },
 
-        // ===== 第二部：射雕正傳（嘉興醉仙樓・北丐傳功・桃花島・華山再論） =====
+        // ===== 第二部：射鳥正傳（嘉興醉仙樓・北丐傳功・桃花島・華山再論） =====
         shediao_start: {
           era: '正傳・江南風雲',
           branch: '正傳主線',
@@ -664,7 +664,7 @@
           addEvent: '支線抉擇：接觸西域《逆九陰》禁術，內力激增卻埋下因果隱憂。'
         },
 
-        // ===== 第三部：射雕後傳（終南山古墓・重劍劍塚・襄陽大戰・華山終局） =====
+        // ===== 第三部：射鳥後傳（終南山古墓・重劍劍塚・襄陽大戰・華山終局） =====
         shediao_seq_start: {
           era: '後傳・神雕俠影',
           branch: '後傳主線',
@@ -743,7 +743,7 @@
           text: (s) =>
             `襄陽圍解，天下暫安。秋高氣爽之際，華山絕頂迎來第三次論劍：東邪「黃藥士」、西狂「楊越」、北俠「郭青」、南僧「一明」與老頑童「周伯達」齊聚一堂。\n\n眾人看著一路從前傳走來的你（當前境界：${computeRealm(s.power)}｜修為 ${s.power}｜俠義 ${s.karma}｜軍功 ${s.merit}），舉杯相邀：「這片江湖的最終章，由你親手落筆。」`,
           choices: [
-            { text: '🏆 結算此生因果，見證屬於你的射雕最終結局', next: '__ENDING__' },
+            { text: '🏆 結算此生因果，見證屬於你的射鳥最終結局', next: '__ENDING__' },
             { text: '暫不收官，留在江湖繼續自由闖蕩（轉為自由探索）', next: 'classic_train', powerDelta: 5 }
           ]
         }
@@ -763,7 +763,7 @@
             loc: state.location,
             body: `${prefix}此舉在江湖中掀起一陣波瀾，郭青與黃絨聞訊對你刮目相看，你的武學實戰感悟又深了一層。`,
             choices: [
-              { text: '趁勢推進射雕正傳（前往嘉興醉仙樓）', next: 'shediao_start', powerDelta: 8 },
+              { text: '趁勢推進射鳥正傳（前往嘉興醉仙樓）', next: 'shediao_start', powerDelta: 8 },
               { text: '前往終南山古墓與襄陽戰場（推進後傳）', next: 'shediao_seq_start', powerDelta: 10 },
               { text: '赴襄陽北門城樓參與守城決戰', next: 'seq_xiangyang', meritDelta: 10 },
               { text: '登華山之巔結算最終江湖結局', next: 'seq_final_huashan' }
@@ -967,7 +967,7 @@
       }
 
       async function runAIStory(actionText, mode) {
-        const prompt = `你是繁體中文武俠文字RPG《射雕風雲錄》的說書人（AI DM），背景橫跨射雕前傳、正傳與後傳（注意：所有人物名稱已做一字改動以避版權，請務必沿用改名後的人名：郭青、黃絨、丘處玄、洪九公、黃藥士、歐陽峰、歐陽客、楊平、梅玄風、王重雲、曲四、楊越、小嵐女、李莫憂、金輪法皇、郭湘、一明、周伯達）。
+        const prompt = `你是繁體中文武俠文字RPG《射鳥風雲錄》的說書人（AI DM），背景橫跨射鳥前傳、正傳與後傳（注意：所有人物名稱已做一字改動以避版權，請務必沿用改名後的人名：郭青、黃絨、丘處玄、洪九公、黃藥士、歐陽峰、歐陽客、楊平、梅玄風、王重雲、曲四、楊越、小嵐女、李莫憂、金輪法皇、郭湘、一明、周伯達）。
 主角：${state.gender}「${state.name}」，時代：${state.era}，地點：${state.location}，境界：${computeRealm(state.power)}（修為 ${state.power}、俠義 ${state.karma}、軍功 ${state.merit}）。
 最近劇情：${state.history.slice(-2).map((h) => h.text).join('\n')}
 玩家本回合行動（模式：${mode}）：${actionText}
@@ -1131,7 +1131,7 @@
         state.history = [{ role: 'ai', text: introPrefix + startNode.text(state) }];
         state.currentChoices = startNode.choices;
         state.npcs = (startNode.addNpc || []).slice();
-        state.events = [startNode.addEvent || '踏入射雕江湖。'];
+        state.events = [startNode.addEvent || '踏入射鳥江湖。'];
 
         saveState();
         showPlayScreen();
@@ -1337,7 +1337,7 @@
           showToast('👑 管理員代碼生效！已開啟無限真氣模式');
           return;
         }
-        const GIFT_CODES = { BLADE888: 100, JIANGHU2026: 50 };
+        const GIFT_CODES = { SHENIAO888: 100, JIANGHU2026: 50 };
         if (GIFT_CODES[code]) {
           if (state.redeemedCodes.includes(code)) return showToast('此兌換碼已使用過了');
           state.redeemedCodes.push(code);
