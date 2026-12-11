@@ -224,7 +224,7 @@
             <div class="flex items-center gap-2">
               <span id="play-char-title" class="font-bold accent-text">俠士・沈硯</span>
               <span id="play-era-badge" class="px-2 py-0.5 rounded-full text-[11px] accent-soft-bg">第一卷・前傳</span>
-              <span id="play-location" class="muted-text">📍 牛家村・曲四酒館</span>
+              <span id="play-location" class="muted-text">📍 牛家村・曲三酒館</span>
             </div>
             <div class="flex items-center gap-3 muted-text">
               <span>氣血：<strong id="play-hp" style="color: var(--text-main);">100/100</strong></span>
@@ -270,7 +270,7 @@
           <div id="panel-typing" class="hidden space-y-2">
             <p class="text-[11px] muted-text">⚔️ 針對眼前處境輸入你的行動（最多 40 字，消耗 2 點真氣）。</p>
             <div class="flex gap-2">
-              <input id="input-typing" type="text" maxlength="40" class="flex-1 px-3 py-2 rounded-xl text-sm elevated-surface focus:outline-none" style="color: var(--text-main);" placeholder="例：我低聲詢問丘處玄暗號的含義…" />
+              <input id="input-typing" type="text" maxlength="40" class="flex-1 px-3 py-2 rounded-xl text-sm elevated-surface focus:outline-none" style="color: var(--text-main);" placeholder="例：我低聲詢問丘處機暗號的含義…" />
               <button type="button" id="btn-submit-typing" class="px-4 py-2 rounded-xl text-xs font-bold accent-bg cursor-pointer whitespace-nowrap">行動</button>
             </div>
           </div>
@@ -456,21 +456,21 @@
       // 各地區定義（依時代解鎖，且抵達時動態檢查 state.flags 觸發不同劇情）
       const REGIONS = [
         // 第一卷：前傳地區
-        { id: 'niujia_tavern', era: 1, name: '臨安・牛家村曲四酒館', desc: '風雪夜中的偏僻小酒館，牆上似乎藏著古怪刻痕。' },
+        { id: 'niujia_tavern', era: 1, name: '臨安・牛家村曲三酒館', desc: '風雪夜中的偏僻小酒館，牆上似乎藏著古怪刻痕。' },
         { id: 'niujia_pine', era: 1, name: '牛家村・雪夜松林', desc: '通往官道的小徑，金國親兵與全真道士曾在此交鋒。' },
-        { id: 'huashan_first', era: 1, name: '華山・初論劍石坪', desc: '昔年王重雲與四絕爭鋒之處，猶存前輩劍意。' },
-        { id: 'desert_cliff', era: 1, name: '塞外大漠・黑風崖', desc: '朔風呼嘯的邊塞荒崖，少年郭青常在此苦練武藝。' },
+        { id: 'huashan_first', era: 1, name: '華山・初論劍石坪', desc: '昔年王重陽與四絕爭鋒之處，猶存前輩劍意。' },
+        { id: 'desert_cliff', era: 1, name: '塞外大漠・黑風崖', desc: '朔風呼嘯的邊塞荒崖，少年郭靖常在此苦練武藝。' },
         // 第二卷：正傳地區（前傳地區部分仍可重訪並產生新變化）
         { id: 'niujia_tavern', era: 2, name: '臨安・牛家村舊址（重訪）', desc: '十餘年後的殘破酒館，舊人已散，昔日所為將在此結出因果。' },
         { id: 'jiaxing_inn', era: 2, name: '嘉興・醉仙樓', desc: '江南名樓，十八年之約的群雄聚首之地。' },
         { id: 'jiaxing_temple', era: 2, name: '嘉興・城西破廟', desc: '飄著叫化雞香氣的殘破古廟，九指神丐常在此落腳。' },
-        { id: 'peach_island', era: 2, name: '東海・桃花島試劍亭', desc: '五行八卦桃花林深處，東邪黃藥士隱居之地。' },
+        { id: 'peach_island', era: 2, name: '東海・桃花島試劍亭', desc: '五行八卦桃花林深處，東邪黃藥師隱居之地。' },
         { id: 'yanyu_tower', era: 2, name: '嘉興・煙雨樓', desc: '湖心名樓，五絕高手與江湖恩怨的風暴中心。' },
         // 第三卷：後傳地區
-        { id: 'zhongnan_gumu', era: 3, name: '終南山・重陽宮與活死人墓', desc: '古墓石門深鎖，楊越與小嵐女在此相依為命。' },
+        { id: 'zhongnan_gumu', era: 3, name: '終南山・重陽宮與活死人墓', desc: '古墓石門深鎖，楊過與小龍女在此相依為命。' },
         { id: 'sword_tomb', era: 3, name: '深谷・獨孤劍塚', desc: '山洪奔騰，神雕相伴，藏著重劍無鋒的無上劍理。' },
         { id: 'broken_cliff', era: 3, name: '絕情谷・斷腸崖', desc: '雲海翻湧的懸崖，刻著十六年之約的字跡。' },
-        { id: 'xiangyang_gate', era: 3, name: '襄陽城・北門城樓', desc: '蒙古十萬鐵騎壓境，郭青、黃絨與群雄浴血守城。' },
+        { id: 'xiangyang_gate', era: 3, name: '襄陽城・北門城樓', desc: '蒙古十萬鐵騎壓境，郭靖、黃蓉與群雄浴血守城。' },
         { id: 'huashan_final', era: 3, name: '華山之巔・第三次論劍', desc: '歷經三代江湖後的最終論劍之地（可在此結算結局）。' }
       ];
 
@@ -515,19 +515,19 @@
         if (s.flags.includes('took_jiuyin_evil') && s.karma < 0) {
           return {
             title: '🌑 結局一：【西域魔尊・逆經獨步】',
-            summary: `你從前傳起便暗中修習逆行九陰，行事亦正亦邪，連歐陽峰都對你忌憚三分。華山絕頂之上無人敢輕言勝你，唯獨昔日故人望著你的背影輕輕一嘆。`
+            summary: `你從前傳起便暗中修習逆行九陰，行事亦正亦邪，連歐陽鋒都對你忌憚三分。華山絕頂之上無人敢輕言勝你，唯獨昔日故人望著你的背影輕輕一嘆。`
           };
         }
         if (s.merit >= 25 && s.power >= 85 && s.karma >= 25) {
           return {
             title: '🏆 結局二：【華山絕頂・一代宗師】',
-            summary: `你依序走過前傳風雪、正傳江南與後傳襄陽血戰，武學修為已臻「${computeRealm(s.power)}」。第三次華山論劍時，黃藥士、楊越與郭青一致推舉你為新一代武林泰斗！`
+            summary: `你依序走過前傳風雪、正傳江南與後傳襄陽血戰，武學修為已臻「${computeRealm(s.power)}」。第三次華山論劍時，黃藥師、楊過與郭靖一致推舉你為新一代武林泰斗！`
           };
         }
         if (s.merit >= 18 && s.karma >= 15) {
           return {
             title: '🛡️ 結局三：【襄陽柱石・忠義千秋】',
-            summary: `你將半生心血奉獻於襄陽城防，與郭青、黃絨並肩抵禦蒙古鐵騎，救下無數百姓。『俠之大者』四字已深深烙印在天下人心。`
+            summary: `你將半生心血奉獻於襄陽城防，與郭靖、黃蓉並肩抵禦蒙古鐵騎，救下無數百姓。『俠之大者』四字已深深烙印在天下人心。`
           };
         }
         if (s.flags.includes('peach_secret') || s.flags.includes('gumu_friend')) {
@@ -550,25 +550,25 @@
           if (s.eraNum === 1) {
             if (!has('visited_tavern_1')) {
               return {
-                locName: '臨安・牛家村曲四酒館',
-                text: `歲末大雪紛飛，你推開曲四酒館的木門避寒。爐火旁坐著全真教道士「丘處玄」，桌上擺著兩碗熱酒與一柄長劍；櫃檯後的跛腳掌櫃「曲四」低頭擦著酒杯，目光卻不時飄向牆上一幅殘缺的星象刻痕。\n\n門外忽然傳來馬蹄踏雪聲與鐵甲輕響，似乎有金國王府高手正朝酒館逼近！`,
+                locName: '臨安・牛家村曲三酒館',
+                text: `歲末大雪紛飛，你推開曲三酒館的木門避寒。爐火旁坐著全真教道士「丘處機」，桌上擺著兩碗熱酒與一柄長劍；櫃檯後的跛腳掌櫃「曲三」低頭擦著酒杯，目光卻不時飄向牆上一幅殘缺的星象刻痕。\n\n門外忽然傳來馬蹄踏雪聲與鐵甲輕響，似乎有金國王府高手正朝酒館逼近！`,
                 choices: [
-                  { text: '低聲提醒丘處玄門外有追兵，準備並肩迎敵', next: 'scene_tavern_alert', flag: 'visited_tavern_1', karmaDelta: 6 },
-                  { text: '趁眾人注意門口時，走近櫃檯細看曲四身後的牆面暗號', next: 'scene_tavern_wall', flag: 'visited_tavern_1', powerDelta: 4 },
-                  { text: '不動聲色坐到角落點一壺熱酒，先聽丘處玄與曲四交談', next: 'scene_tavern_listen', flag: 'visited_tavern_1', silverDelta: -2 },
+                  { text: '低聲提醒丘處機門外有追兵，準備並肩迎敵', next: 'scene_tavern_alert', flag: 'visited_tavern_1', karmaDelta: 6 },
+                  { text: '趁眾人注意門口時，走近櫃檯細看曲三身後的牆面暗號', next: 'scene_tavern_wall', flag: 'visited_tavern_1', powerDelta: 4 },
+                  { text: '不動聲色坐到角落點一壺熱酒，先聽丘處機與曲三交談', next: 'scene_tavern_listen', flag: 'visited_tavern_1', silverDelta: -2 },
                   { text: '起身替酒館後門的兩名孕婦家眷拉開門閂，準備掩護撤離', next: 'scene_tavern_escort', flag: 'visited_tavern_1', karmaDelta: 10 }
                 ],
                 addNpc: [
-                  { name: '丘處玄', role: '全真七子・長春子', desc: '剛正不阿，劍法凌厲，正在風雪夜護送忠良之後。', relation: '初識' },
-                  { name: '曲四', role: '酒館掌櫃', desc: '看似跛腳老人，實則精通東海桃花島奇門術數。', relation: '神秘' }
+                  { name: '丘處機', role: '全真七子・長春子', desc: '剛正不阿，劍法凌厲，正在風雪夜護送忠良之後。', relation: '初識' },
+                  { name: '曲三', role: '酒館掌櫃', desc: '看似跛腳老人，實則精通東海桃花島奇門術數。', relation: '神秘' }
                 ],
-                addEvent: '第一卷：風雪夜踏入牛家村曲四酒館。'
+                addEvent: '第一卷：風雪夜踏入牛家村曲三酒館。'
               };
             }
             if (has('stole_silver_tavern')) {
               return {
-                locName: '臨安・牛家村曲四酒館',
-                text: `你再度推開曲四酒館的門，屋內火爐已冷。曲四冷冷盯著你腰間多出的錢袋，將木門半掩：「此處不歡迎手腳不乾淨的過客，請回吧。」`,
+                locName: '臨安・牛家村曲三酒館',
+                text: `你再度推開曲三酒館的門，屋內火爐已冷。曲三冷冷盯著你腰間多出的錢袋，將木門半掩：「此處不歡迎手腳不乾淨的過客，請回吧。」`,
                 choices: [
                   { text: '誠心致歉並歸還五兩銀子，求他指點牆上陣圖', next: 'scene_tavern_wall', silverDelta: -5, karmaDelta: 5 },
                   { text: '轉身離開酒館，另往雪夜松林打探消息', moveTo: 'niujia_pine' }
@@ -577,17 +577,17 @@
             }
             if (has('helped_qiu_snow') && !has('peach_secret')) {
               return {
-                locName: '臨安・牛家村曲四酒館',
-                text: `你再次回到曲四酒館，雪已漸歇。曲四見是你，臉色柔和了許多，從櫃檯底下取出一塊溫熱麥餅與一卷泛黃圖譜：「丘道長走前託我謝你。我看你悟性不差，牆後這間密室裡的機關，你可願試著解一解？」`,
+                locName: '臨安・牛家村曲三酒館',
+                text: `你再次回到曲三酒館，雪已漸歇。曲三見是你，臉色柔和了許多，從櫃檯底下取出一塊溫熱麥餅與一卷泛黃圖譜：「丘道長走前託我謝你。我看你悟性不差，牆後這間密室裡的機關，你可願試著解一解？」`,
                 choices: [
                   { text: '細心推演牆後八卦機關（需悟性 >= 3，開啟桃花奇門線）', next: 'scene_tavern_secret_open', reqInt: 3, powerDelta: 12 },
-                  { text: '謝過曲四好意，收下乾糧後先離開酒館', next: 'scene_tavern_rest', hpDelta: 15 }
+                  { text: '謝過曲三好意，收下乾糧後先離開酒館', next: 'scene_tavern_rest', hpDelta: 15 }
                 ]
               };
             }
             return {
-              locName: '臨安・牛家村曲四酒館',
-              text: `酒館裡只剩餘燼微溫，曲四正收拾行囊準備遠行，見你進來便拱手道：「風雪已過，你也該往塞外大漠或華山走走了。」`,
+              locName: '臨安・牛家村曲三酒館',
+              text: `酒館裡只剩餘燼微溫，曲三正收拾行囊準備遠行，見你進來便拱手道：「風雪已過，你也該往塞外大漠或華山走走了。」`,
               choices: [
                 { text: '在爐火旁調息片刻（氣血+10）', next: 'scene_tavern_rest', hpDelta: 10 },
                 { text: '打開輿圖前往其他地區', openMap: true }
@@ -599,8 +599,8 @@
           if (s.eraNum >= 2) {
             if (has('peach_secret')) {
               return {
-                locName: '臨安・牛家村曲四酒館（十餘年後）',
-                text: `十餘載過去，曲四酒館已成斷壁殘垣，蛛網滿樑。你憑著當年記下的桃花島八卦暗號，輕輕轉動牆角一塊青磚——暗格竟再度彈開！裡面靜靜躺著當年未曾帶走的《武穆遺書》兵法線索與二十兩黃金。`,
+                locName: '臨安・牛家村曲三酒館（十餘年後）',
+                text: `十餘載過去，曲三酒館已成斷壁殘垣，蛛網滿樑。你憑著當年記下的桃花島八卦暗號，輕輕轉動牆角一塊青磚——暗格竟再度彈開！裡面靜靜躺著當年未曾帶走的《武穆遺書》兵法線索與二十兩黃金。`,
                 choices: [
                   { text: '記下兵法線索並收起盤纏（修為+15、軍功+10、銀兩+20）', next: 'scene_revisit_niujia_reward', powerDelta: 15, meritDelta: 10, silverDelta: 20, flag: 'got_wumu_clue', rewardKey: 'revisit_niujia_gold', rewardLimit: 1 },
                   { text: '將暗格恢復原狀，動身前往嘉興醉仙樓', moveTo: 'jiaxing_inn' }
@@ -609,10 +609,10 @@
             }
             return {
               locName: '臨安・牛家村舊址（十餘年後）',
-              text: `十餘載後的牛家村已荒涼破敗。你剛踏入廢棄酒館，屋樑上忽傳來一聲冷笑——竟是黑風雙煞「梅玄風」循著當年舊怨尋至此處，五指如鉤直撲你面門！`,
+              text: `十餘載後的牛家村已荒涼破敗。你剛踏入廢棄酒館，屋樑上忽傳來一聲冷笑——竟是黑風雙煞「梅超風」循著當年舊怨尋至此處，五指如鉤直撲你面門！`,
               choices: [
-                { text: '拔兵器硬接梅玄風一爪，試探她的破綻', next: 'scene_revisit_mei_fight', hpDelta: -15, powerDelta: 12 },
-                { text: '趁夜色從後窗翻出，趕往嘉興城尋郭青匯合', moveTo: 'jiaxing_inn' }
+                { text: '拔兵器硬接梅超風一爪，試探她的破綻', next: 'scene_revisit_mei_fight', hpDelta: -15, powerDelta: 12 },
+                { text: '趁夜色從後窗翻出，趕往嘉興城尋郭靖匯合', moveTo: 'jiaxing_inn' }
               ]
             };
           }
@@ -622,17 +622,17 @@
           if (!has('helped_qiu_snow')) {
             return {
               locName: '牛家村・雪夜松林',
-              text: `松林深處雪光映刃，幾名金國王府武士正將「丘處玄」圍在中央！丘處玄肩頭微傷，仍以一柄長劍苦苦支撐。`,
+              text: `松林深處雪光映刃，幾名金國王府武士正將「丘處機」圍在中央！丘處機肩頭微傷，仍以一柄長劍苦苦支撐。`,
               choices: [
-                { text: '立刻衝上前替丘處玄攔下左側兩名刀手（修為+10、俠義+10）', next: 'scene_pine_rescue', powerDelta: 10, karmaDelta: 10, hpDelta: -10 },
-                { text: '拾起雪地石塊暗中彈射金兵手腕，助丘處玄脫困（修為+8、俠義+8）', next: 'scene_pine_rescue', powerDelta: 8, karmaDelta: 8 },
+                { text: '立刻衝上前替丘處機攔下左側兩名刀手（修為+10、俠義+10）', next: 'scene_pine_rescue', powerDelta: 10, karmaDelta: 10, hpDelta: -10 },
+                { text: '拾起雪地石塊暗中彈射金兵手腕，助丘處機脫困（修為+8、俠義+8）', next: 'scene_pine_rescue', powerDelta: 8, karmaDelta: 8 },
                 { text: '按兵不動，待雙方拼得兩敗俱傷再看情況', next: 'scene_pine_watch', karmaDelta: -6 }
               ]
             };
           }
           return {
             locName: '牛家村・雪夜松林',
-            text: `松林積雪已被先前激戰踩亂，金兵早已退去。你在雪松下撿到一枚丘處玄遺落的「全真玉牌」，日後在江南或許用得上。`,
+            text: `松林積雪已被先前激戰踩亂，金兵早已退去。你在雪松下撿到一枚丘處機遺落的「全真玉牌」，日後在江南或許用得上。`,
             choices: [
               { text: '檢起雪地裡的全真玉牌，打開輿圖前往下一處', openMap: true, flag: 'has_quanzhen_token', rewardKey: 'pine_quanzhen_token', rewardLimit: 1 }
             ]
@@ -642,7 +642,7 @@
         if (locId === 'huashan_first') {
           return {
             locName: '華山・初論劍石坪',
-            text: `寒風掠過華山石坪，石壁上還留著當年「王重雲」與四絕交手時劈出的深邃劍痕。你站在劍痕前，體內微弱的內息似乎受到牽引。`,
+            text: `寒風掠過華山石坪，石壁上還留著當年「王重陽」與四絕交手時劈出的深邃劍痕。你站在劍痕前，體內微弱的內息似乎受到牽引。`,
             choices: [
               { text: '凝神觀摩石壁劍痕，以悟性推演劍步（修為加成）', next: 'scene_huashan_train', powerDelta: 8, trainKey: 'train_huashan_first' },
               { text: '在石坪避風處盤膝吐納，恢復氣血（氣血+20）', next: 'scene_tavern_rest', hpDelta: 20 },
@@ -655,19 +655,19 @@
           if (!has('met_guoqin_desert')) {
             return {
               locName: '塞外大漠・黑風崖',
-              text: `轉眼數年，塞外孤崖風沙漫天。崖頂上，一個濃眉大眼的憨厚少年「郭青」正咬牙練習掌法。就在此時，崖底竄出一道黑影——鐵屍「梅玄風」正欲對少年下毒手！`,
+              text: `轉眼數年，塞外孤崖風沙漫天。崖頂上，一個濃眉大眼的憨厚少年「郭靖」正咬牙練習掌法。就在此時，崖底竄出一道黑影——鐵屍「梅超風」正欲對少年下毒手！`,
               choices: [
-                { text: '飛身躍出替少年郭青擋下這一爪！（修為+12、俠義+12）', next: 'scene_desert_save_guo', powerDelta: 12, karmaDelta: 12, hpDelta: -12 },
-                { text: '大喝一聲吸引梅玄風注意，掩護郭青往崖下撤退（俠義+10、修為+8）', next: 'scene_desert_save_guo', powerDelta: 8, karmaDelta: 10 },
-                { text: '趁梅玄風專注追擊郭青，暗中搶走她腰間掉落的《九陰》殘頁（修為+18、俠義-12）', next: 'scene_desert_steal_book', powerDelta: 18, karmaDelta: -12 }
+                { text: '飛身躍出替少年郭靖擋下這一爪！（修為+12、俠義+12）', next: 'scene_desert_save_guo', powerDelta: 12, karmaDelta: 12, hpDelta: -12 },
+                { text: '大喝一聲吸引梅超風注意，掩護郭靖往崖下撤退（俠義+10、修為+8）', next: 'scene_desert_save_guo', powerDelta: 8, karmaDelta: 10 },
+                { text: '趁梅超風專注追擊郭靖，暗中搶走她腰間掉落的《九陰》殘頁（修為+18、俠義-12）', next: 'scene_desert_steal_book', powerDelta: 18, karmaDelta: -12 }
               ]
             };
           }
           return {
             locName: '塞外大漠・黑風崖',
-            text: `大漠孤煙直，昔日少年郭青已整裝準備南下中原。若你在前傳的事蹟已備齊，此刻正是歲月流轉、步入「第二卷・射鳥正傳」的時刻！`,
+            text: `大漠孤煙直，昔日少年郭靖已整裝準備南下中原。若你在前傳的事蹟已備齊，此刻正是歲月流轉、步入「第二卷・射鳥正傳」的時刻！`,
             choices: [
-              { text: '⏳ 歲月流轉，隨郭青一同南下江南（步入第二卷・正傳）', advanceEra: 2 },
+              { text: '⏳ 歲月流轉，隨郭靖一同南下江南（步入第二卷・正傳）', advanceEra: 2 },
               { text: '再留在塞外與周邊地區歷練一番', openMap: true }
             ]
           };
@@ -678,43 +678,43 @@
           if (has('saved_guoqin_desert')) {
             return {
               locName: '嘉興・醉仙樓',
-              text: `你一踏上嘉興醉仙樓，靠窗那名厚實青年便驚喜起身：「${s.name}！你果然也來了江南！」正是當年大漠一別的「郭青」！\n\n他身旁那位冰雪聰明的青衫少女「黃絨」也笑吟吟地起身行禮：「常聽青哥哥提起你的義氣，今日這桌酒菜算我的，樓下楊平與歐陽客好像也在打什麼鬼主意呢。」`,
+              text: `你一踏上嘉興醉仙樓，靠窗那名厚實青年便驚喜起身：「${s.name}！你果然也來了江南！」正是當年大漠一別的「郭靖」！\n\n他身旁那位冰雪聰明的青衫少女「黃蓉」也笑吟吟地起身行禮：「常聽靖哥哥提起你的義氣，今日這桌酒菜算我的，樓下楊康與歐陽克好像也在打什麼鬼主意呢。」`,
               choices: [
-                { text: '與郭青、黃絨同桌暢飲，商議應對樓下楊平與歐陽客之策（俠義+8）', next: 'scene_inn_ally_talk', karmaDelta: 8, powerDelta: 8 },
-                { text: '請黃絨帶路前往城西破廟拜訪北丐「洪九公」', moveTo: 'jiaxing_temple' },
-                { text: '先去樓下試探歐陽客的口風', next: 'scene_inn_test_ouyang', powerDelta: 6 }
+                { text: '與郭靖、黃蓉同桌暢飲，商議應對樓下楊康與歐陽克之策（俠義+8）', next: 'scene_inn_ally_talk', karmaDelta: 8, powerDelta: 8 },
+                { text: '請黃蓉帶路前往城西破廟拜訪北丐「洪七公」', moveTo: 'jiaxing_temple' },
+                { text: '先去樓下試探歐陽克的口風', next: 'scene_inn_test_ouyang', powerDelta: 6 }
               ],
               addNpc: [
-                { name: '郭青', role: '大漠義兄/摯友', desc: '因你當年在塞外相救，對你極為信賴。', relation: '生死之交' },
-                { name: '黃絨', role: '桃花島少主', desc: '因郭青之故對你頗有好感，願意與你分享江湖機密。', relation: '友善' }
+                { name: '郭靖', role: '大漠義兄/摯友', desc: '因你當年在塞外相救，對你極為信賴。', relation: '生死之交' },
+                { name: '黃蓉', role: '桃花島少主', desc: '因郭靖之故對你頗有好感，願意與你分享江湖機密。', relation: '友善' }
               ]
             };
           }
-          // 若前傳沒救郭青，甚至偷了九陰殘頁
+          // 若前傳沒救郭靖，甚至偷了九陰殘頁
           if (has('took_jiuyin_evil')) {
             return {
               locName: '嘉興・醉仙樓',
-              text: `你踏上醉仙樓時，靠窗的「郭青」與「黃絨」對你僅有幾分陌生戒備。黃絨手中翠竹棒輕輕一敲桌面：「閣下身上好重的陰寒內息，莫非與黑風雙煞有關？」`,
+              text: `你踏上醉仙樓時，靠窗的「郭靖」與「黃蓉」對你僅有幾分陌生戒備。黃蓉手中翠竹棒輕輕一敲桌面：「閣下身上好重的陰寒內息，莫非與黑風雙煞有關？」`,
               choices: [
                 { text: '坦然抱拳化解誤會，表露自己無意為敵（俠義+6）', next: 'scene_inn_ally_talk', karmaDelta: 6 },
-                { text: '冷笑一聲，反問樓下歐陽客是否也算你們的對頭', next: 'scene_inn_test_ouyang', powerDelta: 8 }
+                { text: '冷笑一聲，反問樓下歐陽克是否也算你們的對頭', next: 'scene_inn_test_ouyang', powerDelta: 8 }
               ],
               addNpc: [
-                { name: '郭青', role: '江南少俠', desc: '性情敦厚，正與黃絨同遊江南。', relation: '戒備' },
-                { name: '黃絨', role: '桃花島少主', desc: '心思細密，對你的來歷抱持懷疑。', relation: '警惕' }
+                { name: '郭靖', role: '江南少俠', desc: '性情敦厚，正與黃蓉同遊江南。', relation: '戒備' },
+                { name: '黃蓉', role: '桃花島少主', desc: '心思細密，對你的來歷抱持懷疑。', relation: '警惕' }
               ]
             };
           }
           return {
             locName: '嘉興・醉仙樓',
-            text: `嘉興醉仙樓高朋滿座，靠窗一桌坐著濃眉大眼的「郭青」與手持翠竹棒的少女「黃絨」。見你氣度不凡，黃絨笑著招手：「這位俠士面生得很，敢不敢接青哥哥一招試試身手？」`,
+            text: `嘉興醉仙樓高朋滿座，靠窗一桌坐著濃眉大眼的「郭靖」與手持翠竹棒的少女「黃蓉」。見你氣度不凡，黃蓉笑著招手：「這位俠士面生得很，敢不敢接靖哥哥一招試試身手？」`,
             choices: [
-              { text: '穩住下盤接郭青一招「亢龍有悔」，以武會友（修為+12、氣血-10）', next: 'scene_inn_ally_talk', powerDelta: 12, hpDelta: -10, karmaDelta: 5 },
+              { text: '穩住下盤接郭靖一招「亢龍有悔」，以武會友（修為+12、氣血-10）', next: 'scene_inn_ally_talk', powerDelta: 12, hpDelta: -10, karmaDelta: 5 },
               { text: '誇讚樓中酒菜，以文會友結識二人（銀兩-3）', next: 'scene_inn_ally_talk', silverDelta: -3, karmaDelta: 4 }
             ],
             addNpc: [
-              { name: '郭青', role: '江南少俠', desc: '剛出大漠，正學降龍掌法。', relation: '初識' },
-              { name: '黃絨', role: '桃花島少主', desc: '古靈精怪，善辨人心。', relation: '好奇' }
+              { name: '郭靖', role: '江南少俠', desc: '剛出大漠，正學降龍掌法。', relation: '初識' },
+              { name: '黃蓉', role: '桃花島少主', desc: '古靈精怪，善辨人心。', relation: '好奇' }
             ]
           };
         }
@@ -722,14 +722,14 @@
         if (locId === 'jiaxing_temple') {
           return {
             locName: '嘉興・城西破廟',
-            text: `破廟裡火光噼啪，九指神丐「洪九公」正捧著叫化雞大快朵頤。見你進門，他上下打量了一番：「${has('saved_guoqin_desert') ? '喔！你就是青兒常掛在嘴邊的救命恩人？' : '這小娃娃根骨倒還湊合！'}想學老叫化的功夫，拿好酒或真本事來換！」`,
+            text: `破廟裡火光噼啪，九指神丐「洪七公」正捧著叫化雞大快朵頤。見你進門，他上下打量了一番：「${has('saved_guoqin_desert') ? '喔！你就是靖兒常掛在嘴邊的救命恩人？' : '這小娃娃根骨倒還湊合！'}想學老叫化的功夫，拿好酒或真本事來換！」`,
             choices: [
-              { text: '花十兩銀子買上好女兒紅孝敬洪九公（銀兩-10、修為+18、獲降龍掌前三式）', next: 'scene_temple_learn', silverDelta: -10, powerDelta: 18, addSkill: { name: '降龍十八掌（前三式）', type: '武學', realm: '略有小成' } },
-              { text: '請教洪九公拆招心法並反覆演練（修為依悟性加成）', next: 'scene_temple_advice', powerDelta: 8, trainKey: 'train_temple_hong' },
+              { text: '花十兩銀子買上好女兒紅孝敬洪七公（銀兩-10、修為+18、獲降龍掌前三式）', next: 'scene_temple_learn', silverDelta: -10, powerDelta: 18, addSkill: { name: '降龍十八掌（前三式）', type: '武學', realm: '略有小成' } },
+              { text: '請教洪七公拆招心法並反覆演練（修為依悟性加成）', next: 'scene_temple_advice', powerDelta: 8, trainKey: 'train_temple_hong' },
               { text: '告辭破廟，前往其他地區', openMap: true }
             ],
             addNpc: [
-              { name: '洪九公', role: '北丐・丐幫幫主', desc: '武功絕頂，嗜吃如命，最敬重義氣俠士。', relation: '賞識' }
+              { name: '洪七公', role: '北丐・丐幫幫主', desc: '武功絕頂，嗜吃如命，最敬重義氣俠士。', relation: '賞識' }
             ]
           };
         }
@@ -738,25 +738,25 @@
           if (has('peach_secret')) {
             return {
               locName: '東海・桃花島試劍亭',
-              text: `你循著牛家村密室領悟的五行方位，竟毫無阻礙地穿過桃花迷陣！「黃藥士」站在試劍亭前微露驚訝：「你竟破得了我徒兒曲四留下的暗算陣法？看來確有幾分門道。」`,
+              text: `你循著牛家村密室領悟的五行方位，竟毫無阻礙地穿過桃花迷陣！「黃藥師」站在試劍亭前微露驚訝：「你竟破得了我徒兒曲三留下的暗算陣法？看來確有幾分門道。」`,
               choices: [
-                { text: '向黃藥士請教「彈指神通」發勁法門（修為+18、獲武學）', next: 'scene_peach_master', powerDelta: 18, addSkill: { name: '彈指神通（心法）', type: '武學', realm: '略有小成' } },
-                { text: '與黃藥士對弈參悟奇門音律（修為依悟性加成）', next: 'scene_peach_master', powerDelta: 8, trainKey: 'train_peach_chess' }
+                { text: '向黃藥師請教「彈指神通」發勁法門（修為+18、獲武學）', next: 'scene_peach_master', powerDelta: 18, addSkill: { name: '彈指神通（心法）', type: '武學', realm: '略有小成' } },
+                { text: '與黃藥師對弈參悟奇門音律（修為依悟性加成）', next: 'scene_peach_master', powerDelta: 8, trainKey: 'train_peach_chess' }
               ],
               addNpc: [
-                { name: '黃藥士', role: '東海桃花島主', desc: '孤傲博學，見你通曉其門下陣法，對你頗為青眼。', relation: '認可' }
+                { name: '黃藥師', role: '東海桃花島主', desc: '孤傲博學，見你通曉其門下陣法，對你頗為青眼。', relation: '認可' }
               ]
             };
           }
           return {
             locName: '東海・桃花島試劍亭',
-            text: `桃花林依五行八卦排列，你費了不少氣力才走到試劍亭。「黃藥士」冷眼看著你：「外人擅闖桃花島，接我三招彈指神通不倒，便准你留下。」`,
+            text: `桃花林依五行八卦排列，你費了不少氣力才走到試劍亭。「黃藥師」冷眼看著你：「外人擅闖桃花島，接我三招彈指神通不倒，便准你留下。」`,
             choices: [
               { text: '以自身悟性推算方位閃避（需悟性 >= 3，修為+14）', next: 'scene_peach_master', reqInt: 3, powerDelta: 14 },
               { text: '硬扛一指後抱拳認輸，暫且退離（氣血-15、修為+10）', next: 'scene_peach_master', hpDelta: -15, powerDelta: 10 }
             ],
             addNpc: [
-              { name: '黃藥士', role: '東海桃花島主', desc: '性情孤傲，不喜外人踏足桃花島。', relation: '考驗' }
+              { name: '黃藥師', role: '東海桃花島主', desc: '性情孤傲，不喜外人踏足桃花島。', relation: '考驗' }
             ]
           };
         }
@@ -764,11 +764,11 @@
         if (locId === 'yanyu_tower') {
           return {
             locName: '嘉興・煙雨樓',
-            text: `暴雨傾盆，煙雨樓上已成江南最大戰局！黃藥士、歐陽峰與丘處玄各展絕學，樓下楊平與金國高手企圖趁亂偷襲郭青與黃絨！\n\n（若你持有前傳「全真玉牌」，可即時號令全真弟子布陣；若得黃藥士認可，亦可借陣勢退敵。）`,
+            text: `暴雨傾盆，煙雨樓上已成江南最大戰局！黃藥師、歐陽鋒與丘處機各展絕學，樓下楊康與金國高手企圖趁亂偷襲郭靖與黃蓉！\n\n（若你持有前傳「全真玉牌」，可即時號令全真弟子布陣；若得黃藥師認可，亦可借陣勢退敵。）`,
             choices: [
-              { text: '【主線決戰】亮出全真玉牌並聯手郭青突圍（修為+16、俠義+15、軍功+10）', next: 'scene_yanyu_climax', powerDelta: 16, karmaDelta: 15, meritDelta: 10, hpDelta: -10 },
-              { text: '在樓中專注應對歐陽峰的蛤蟆功餘波（修為+18、氣血-15）', next: 'scene_yanyu_climax', powerDelta: 18, hpDelta: -15 },
-              { text: '趁亂從暗處觀察楊平之死與各方破綻（修為+12）', next: 'scene_yanyu_climax', powerDelta: 12 }
+              { text: '【主線決戰】亮出全真玉牌並聯手郭靖突圍（修為+16、俠義+15、軍功+10）', next: 'scene_yanyu_climax', powerDelta: 16, karmaDelta: 15, meritDelta: 10, hpDelta: -10 },
+              { text: '在樓中專注應對歐陽鋒的蛤蟆功餘波（修為+18、氣血-15）', next: 'scene_yanyu_climax', powerDelta: 18, hpDelta: -15 },
+              { text: '趁亂從暗處觀察楊康之死與各方破綻（修為+12）', next: 'scene_yanyu_climax', powerDelta: 12 }
             ]
           };
         }
@@ -777,16 +777,16 @@
         if (locId === 'zhongnan_gumu') {
           return {
             locName: '終南山・重陽宮與活死人墓',
-            text: `十餘載後，終南山雲霧依舊。重陽宮石階前，少年「楊越」正與全真道士爭執，古墓石門旁白衣女子「小嵐女」靜立如雪，而山道下方正傳來「李莫憂」的冰魄銀針破空聲！`,
+            text: `十餘載後，終南山雲霧依舊。重陽宮石階前，少年「楊過」正與全真道士爭執，古墓石門旁白衣女子「小龍女」靜立如雪，而山道下方正傳來「李莫愁」的冰魄銀針破空聲！`,
             choices: [
-              { text: '出手替楊越與小嵐女擊退李莫憂（修為+15、俠義+12、獲古墓好感）', next: 'scene_gumu_inside', flag: 'gumu_friend', powerDelta: 15, karmaDelta: 12, hpDelta: -10 },
-              { text: '勸阻雙方衝突，陪楊越退入古墓休整（修為+10、俠義+6）', next: 'scene_gumu_inside', flag: 'gumu_friend', powerDelta: 10, karmaDelta: 6 },
+              { text: '出手替楊過與小龍女擊退李莫愁（修為+15、俠義+12、獲古墓好感）', next: 'scene_gumu_inside', flag: 'gumu_friend', powerDelta: 15, karmaDelta: 12, hpDelta: -10 },
+              { text: '勸阻雙方衝突，陪楊過退入古墓休整（修為+10、俠義+6）', next: 'scene_gumu_inside', flag: 'gumu_friend', powerDelta: 10, karmaDelta: 6 },
               { text: '直接南下襄陽城參與守城戰局', moveTo: 'xiangyang_gate' }
             ],
             addNpc: [
-              { name: '楊越', role: '古墓傳人・西狂', desc: '性情桀驁重情，武學天賦極高。', relation: '投緣' },
-              { name: '小嵐女', role: '古墓派掌門', desc: '白衣出塵，擅長玉女素心劍法。', relation: '清冷' },
-              { name: '李莫憂', role: '赤練仙子', desc: '擅使冰魄銀針與五毒神掌，心狠手辣。', relation: '敵對' }
+              { name: '楊過', role: '古墓傳人・西狂', desc: '性情桀驁重情，武學天賦極高。', relation: '投緣' },
+              { name: '小龍女', role: '古墓派掌門', desc: '白衣出塵，擅長玉女素心劍法。', relation: '清冷' },
+              { name: '李莫愁', role: '赤練仙子', desc: '擅使冰魄銀針與五毒神掌，心狠手辣。', relation: '敵對' }
             ]
           };
         }
@@ -794,10 +794,10 @@
         if (locId === 'sword_tomb') {
           return {
             locName: '深谷・獨孤劍塚',
-            text: `山洪奔騰如雷，一隻巨雕伴著斷臂的「楊越」在激流中練劍。你望著石壁上「重劍無鋒，大巧不工」八個字，心中震動不已。`,
+            text: `山洪奔騰如雷，一隻巨雕伴著斷臂的「楊過」在激流中練劍。你望著石壁上「重劍無鋒，大巧不工」八個字，心中震動不已。`,
             choices: [
-              { text: '隨楊越在山洪中演練重劍心法（修為依悟性加成、獲重劍意）', next: 'scene_sword_tomb_done', powerDelta: 12, hpDelta: -10, trainKey: 'train_sword_tomb', addSkill: { name: '玄鐵重劍意', type: '武學', realm: '登峰造極' } },
-              { text: '邀楊越立刻趕赴襄陽城救援郭青夫婦', moveTo: 'xiangyang_gate' }
+              { text: '隨楊過在山洪中演練重劍心法（修為依悟性加成、獲重劍意）', next: 'scene_sword_tomb_done', powerDelta: 12, hpDelta: -10, trainKey: 'train_sword_tomb', addSkill: { name: '玄鐵重劍意', type: '武學', realm: '登峰造極' } },
+              { text: '邀楊過立刻趕赴襄陽城救援郭靖夫婦', moveTo: 'xiangyang_gate' }
             ]
           };
         }
@@ -807,7 +807,7 @@
             locName: '絕情谷・斷腸崖',
             text: `雲海翻湧，斷腸崖壁上刻著「十六年後，在此相會」八字。你在崖縫石洞發現一瓶珍貴的「玉蜂漿」與一株斷腸草。`,
             choices: [
-              { text: '檢取石洞玉蜂漿並留信指引楊越與小嵐女（俠義+15、氣血+20）', next: 'scene_cliff_done', karmaDelta: 15, hpDelta: 20, powerDelta: 10, rewardKey: 'cliff_honey_pick', rewardLimit: 2 },
+              { text: '檢取石洞玉蜂漿並留信指引楊過與小龍女（俠義+15、氣血+20）', next: 'scene_cliff_done', karmaDelta: 15, hpDelta: 20, powerDelta: 10, rewardKey: 'cliff_honey_pick', rewardLimit: 2 },
               { text: '吞服玉蜂漿自行療傷（氣血+30、修為+12）', next: 'scene_cliff_done', hpDelta: 30, powerDelta: 12 }
             ]
           };
@@ -817,16 +817,16 @@
           const boost = has('saved_guoqin_desert') || has('helped_yanyu');
           return {
             locName: '襄陽城・北門城樓',
-            text: `戰鼓震天！蒙古國師「金輪法皇」率大軍兵臨城下，更挾持了「郭湘」於高台！\n${boost ? '城樓上的「郭青」與「黃絨」見你率援軍趕到，立刻將中軍令旗交予你調度！' : '城樓守軍正浴血苦戰，郭青與黃絨見你趕來援手，頓時士氣大振！'}`,
+            text: `戰鼓震天！蒙古國師「金輪法王」率大軍兵臨城下，更挾持了「郭襄」於高台！\n${boost ? '城樓上的「郭靖」與「黃蓉」見你率援軍趕到，立刻將中軍令旗交予你調度！' : '城樓守軍正浴血苦戰，郭靖與黃蓉見你趕來援手，頓時士氣大振！'}`,
             choices: [
-              { text: '與楊越聯手飛石破高台，正面硬撼金輪法皇（修為+20、軍功+20、俠義+15）', next: 'scene_xiangyang_win', powerDelta: 20, meritDelta: 20, karmaDelta: 15, hpDelta: -18 },
-              { text: `隨黃絨佈置奇門陣法火燒敵軍糧草${has('peach_secret') ? '（桃花陣法加持，軍功額外+10！）' : ''}`, next: 'scene_xiangyang_win', meritDelta: has('peach_secret') ? 28 : 18, karmaDelta: 12, powerDelta: 15 },
-              { text: '獨自衝入亂軍護送郭湘與百姓撤離（俠義+20、軍功+14）', next: 'scene_xiangyang_win', karmaDelta: 20, meritDelta: 14, powerDelta: 12, hpDelta: -15 },
-              { text: '趁亂奪取金輪法皇的《龍象般若功》秘笈後抽身（修為+25、俠義-20）', next: 'scene_xiangyang_win', powerDelta: 25, karmaDelta: -20 }
+              { text: '與楊過聯手飛石破高台，正面硬撼金輪法王（修為+20、軍功+20、俠義+15）', next: 'scene_xiangyang_win', powerDelta: 20, meritDelta: 20, karmaDelta: 15, hpDelta: -18 },
+              { text: `隨黃蓉佈置奇門陣法火燒敵軍糧草${has('peach_secret') ? '（桃花陣法加持，軍功額外+10！）' : ''}`, next: 'scene_xiangyang_win', meritDelta: has('peach_secret') ? 28 : 18, karmaDelta: 12, powerDelta: 15 },
+              { text: '獨自衝入亂軍護送郭襄與百姓撤離（俠義+20、軍功+14）', next: 'scene_xiangyang_win', karmaDelta: 20, meritDelta: 14, powerDelta: 12, hpDelta: -15 },
+              { text: '趁亂奪取金輪法王的《龍象般若功》秘笈後抽身（修為+25、俠義-20）', next: 'scene_xiangyang_win', powerDelta: 25, karmaDelta: -20 }
             ],
             addNpc: [
-              { name: '金輪法皇', role: '蒙古國師', desc: '十層龍象般若功威震草原，為襄陽大戰最大強敵。', relation: '宿敵' },
-              { name: '郭湘', role: '小東邪', desc: '郭青與黃絨之女，靈動豪爽。', relation: '友善' }
+              { name: '金輪法王', role: '蒙古國師', desc: '十層龍象般若功威震草原，為襄陽大戰最大強敵。', relation: '宿敵' },
+              { name: '郭襄', role: '小東邪', desc: '郭靖與黃蓉之女，靈動豪爽。', relation: '友善' }
             ]
           };
         }
@@ -834,7 +834,7 @@
         if (locId === 'huashan_final') {
           return {
             locName: '華山之巔・第三次論劍',
-            text: `秋高氣爽，華山絕頂迎來第三次論劍：黃藥士、楊越、郭青、一明與周伯達齊聚一堂。\n\n眾人看著一路從前傳走來的你（境界：${computeRealm(s.power)}｜修為 ${s.power}｜俠義 ${s.karma}｜軍功 ${s.merit}），舉杯相邀：「這片江湖的最終章，由你親手落筆。」`,
+            text: `秋高氣爽，華山絕頂迎來第三次論劍：黃藥師、楊過、郭靖、一燈與周伯通齊聚一堂。\n\n眾人看著一路從前傳走來的你（境界：${computeRealm(s.power)}｜修為 ${s.power}｜俠義 ${s.karma}｜軍功 ${s.merit}），舉杯相邀：「這片江湖的最終章，由你親手落筆。」`,
             choices: [
               { text: '🏆 結算此生因果，見證屬於你的射鳥最終結局', next: '__ENDING__' },
               { text: '暫不收官，再下山去各地區遊歷一番', openMap: true }
@@ -848,35 +848,35 @@
       // 單步事件後續節點（所有選項都緊扣當下劇情，不亂跳年代）
       const STEP_NODES = {
         scene_tavern_alert: {
-          text: () => `丘處玄聞言神色一凜，反手握住劍柄：「好！這幾名金兵衝著後院忠良遺孤而來，勞煩閣下替貧道守住前門，別讓他們驚擾了裡面！」`,
+          text: () => `丘處機聞言神色一凜，反手握住劍柄：「好！這幾名金兵衝著後院忠良遺孤而來，勞煩閣下替貧道守住前門，別讓他們驚擾了裡面！」`,
           choices: [
             { text: '拔兵器守住酒館大門，迎戰衝進來的金兵先鋒', next: 'scene_pine_rescue', flag: 'helped_qiu_snow', powerDelta: 10, karmaDelta: 8, hpDelta: -8 },
-            { text: '推翻酒桌擋住門縫，拉著丘處玄從後院松林突圍', moveTo: 'niujia_pine', flag: 'helped_qiu_snow' }
+            { text: '推翻酒桌擋住門縫，拉著丘處機從後院松林突圍', moveTo: 'niujia_pine', flag: 'helped_qiu_snow' }
           ]
         },
         scene_tavern_wall: {
-          text: () => `你趁亂掃了一眼牆面暗格，只見八卦方位中「坎位」微凹。曲四恰好抬眼看了你一下，低聲道：「外頭兵荒馬亂，少俠眼神倒尖。」`,
+          text: () => `你趁亂掃了一眼牆面暗格，只見八卦方位中「坎位」微凹。曲三恰好抬眼看了你一下，低聲道：「外頭兵荒馬亂，少俠眼神倒尖。」`,
           choices: [
-            { text: '記下方位並順手替曲四擋開一名破門的金兵（俠義+6、修為+6）', next: 'scene_pine_rescue', flag: 'helped_qiu_snow', karmaDelta: 6, powerDelta: 6 },
-            { text: '趁曲四不備，從櫃檯暗抽一袋碎銀後溜出後門（銀兩+15、俠義-8）', next: 'scene_tavern_stole', flag: 'stole_silver_tavern', silverDelta: 15, karmaDelta: -8, rewardKey: 'tavern_steal_silver', rewardLimit: 1 }
+            { text: '記下方位並順手替曲三擋開一名破門的金兵（俠義+6、修為+6）', next: 'scene_pine_rescue', flag: 'helped_qiu_snow', karmaDelta: 6, powerDelta: 6 },
+            { text: '趁曲三不備，從櫃檯暗抽一袋碎銀後溜出後門（銀兩+15、俠義-8）', next: 'scene_tavern_stole', flag: 'stole_silver_tavern', silverDelta: 15, karmaDelta: -8, rewardKey: 'tavern_steal_silver', rewardLimit: 1 }
           ]
         },
         scene_tavern_listen: {
-          text: () => `你抿了一口熱酒，聽見丘處玄與曲四低聲提及「江南七怪」與「十八年之約」。正欲再聽，門板已被金兵一腳踹開！`,
+          text: () => `你抿了一口熱酒，聽見丘處機與曲三低聲提及「江南七怪」與「十八年之約」。正欲再聽，門板已被金兵一腳踹開！`,
           choices: [
-            { text: '拍案而起，助丘處玄迎敵', next: 'scene_pine_rescue', flag: 'helped_qiu_snow', powerDelta: 8, karmaDelta: 8 },
+            { text: '拍案而起，助丘處機迎敵', next: 'scene_pine_rescue', flag: 'helped_qiu_snow', powerDelta: 8, karmaDelta: 8 },
             { text: '翻窗躍入雪夜松林觀望', moveTo: 'niujia_pine' }
           ]
         },
         scene_tavern_escort: {
-          text: () => `你迅速護送兩名女眷從酒館後巷撤往安全農舍，避開了正面兵鋒。她們臨別時塞給你一塊溫熱玉佩致謝，並告訴你丘處玄正在松林方向殿後。`,
+          text: () => `你迅速護送兩名女眷從酒館後巷撤往安全農舍，避開了正面兵鋒。她們臨別時塞給你一塊溫熱玉佩致謝，並告訴你丘處機正在松林方向殿後。`,
           choices: [
-            { text: '立刻折返雪夜松林支援丘處玄', moveTo: 'niujia_pine', flag: 'helped_qiu_snow', karmaDelta: 6 },
+            { text: '立刻折返雪夜松林支援丘處機', moveTo: 'niujia_pine', flag: 'helped_qiu_snow', karmaDelta: 6 },
             { text: '在附近調息片刻，準備查看輿圖前往下一地', openMap: true }
           ]
         },
         scene_tavern_stole: {
-          text: () => `你摸走十五兩碎銀鑽進夜色，背後傳來曲四冷哼一聲。銀兩雖入手，曲四卻已將你的面貌記在心底。`,
+          text: () => `你摸走十五兩碎銀鑽進夜色，背後傳來曲三冷哼一聲。銀兩雖入手，曲三卻已將你的面貌記在心底。`,
           choices: [
             { text: '打開輿圖前往其他地區避風頭', openMap: true }
           ]
@@ -894,16 +894,16 @@
           ]
         },
         scene_pine_rescue: {
-          text: () => `幾聲金鐵交鳴後，金國追兵見討不到好處，吹哨撤入雪夜。丘處玄長舒一口氣，鄭重朝你抱拳：「多謝相助！這式全真劍訣你且記好。日後若在塞外大漠遇見名為『郭青』的少年，務必照拂一二。」`,
+          text: () => `幾聲金鐵交鳴後，金國追兵見討不到好處，吹哨撤入雪夜。丘處機長舒一口氣，鄭重朝你抱拳：「多謝相助！這式全真劍訣你且記好。日後若在塞外大漠遇見名為『郭靖』的少年，務必照拂一二。」`,
           choices: [
-            { text: '拜謝丘道長，前往塞外大漠黑風崖尋找郭青', moveTo: 'desert_cliff', flag: 'helped_qiu_snow' },
+            { text: '拜謝丘道長，前往塞外大漠黑風崖尋找郭靖', moveTo: 'desert_cliff', flag: 'helped_qiu_snow' },
             { text: '打開輿圖查看還能去哪裡歷練', openMap: true, flag: 'helped_qiu_snow' }
           ],
           addSkill: { name: '全真劍法（初式）', type: '武學', realm: '初窺門徑' },
-          addEvent: '前傳因果：雪夜助丘處玄擊退金兵，獲贈全真劍法。'
+          addEvent: '前傳因果：雪夜助丘處機擊退金兵，獲贈全真劍法。'
         },
         scene_pine_watch: {
-          text: () => `你在樹後冷眼旁觀，丘處玄雖獨力殺退金兵，卻也因傷遠走，未曾與你結交。`,
+          text: () => `你在樹後冷眼旁觀，丘處機雖獨力殺退金兵，卻也因傷遠走，未曾與你結交。`,
           choices: [
             { text: '打開輿圖前往其他地區', openMap: true }
           ]
@@ -915,18 +915,18 @@
           ]
         },
         scene_desert_save_guo: {
-          text: () => `你奮力擋開梅玄風的毒爪，少年「郭青」趁機撿起石塊砸退敵人！他扶起你，眼眶微紅地拱手：「多謝恩公救命之恩！郭青此生銘記在心，日後江南再會！」\n\n第一卷・前傳的關鍵因果已經圓滿，你可以隨時步入「第二卷・射鳥正傳」！`,
+          text: () => `你奮力擋開梅超風的毒爪，少年「郭靖」趁機撿起石塊砸退敵人！他扶起你，眼眶微紅地拱手：「多謝恩公救命之恩！郭靖此生銘記在心，日後江南再會！」\n\n第一卷・前傳的關鍵因果已經圓滿，你可以隨時步入「第二卷・射鳥正傳」！`,
           choices: [
             { text: '⏳ 歲月流轉，正式步入「第二卷・射鳥正傳」（前往嘉興醉仙樓）', advanceEra: 2, flag: 'saved_guoqin_desert' },
             { text: '先留在第一卷其他地區補完探索', openMap: true, flag: 'saved_guoqin_desert' }
           ],
           addNpc: [
-            { name: '郭青', role: '大漠少年', desc: '受你救命之恩，視你為生死之交。', relation: '感恩結義' }
+            { name: '郭靖', role: '大漠少年', desc: '受你救命之恩，視你為生死之交。', relation: '感恩結義' }
           ],
-          addEvent: '前傳關鍵：塞外大漠救下少年郭青。'
+          addEvent: '前傳關鍵：塞外大漠救下少年郭靖。'
         },
         scene_desert_steal_book: {
-          text: () => `你趁亂抓起那幾頁《九陰》殘篇疾退，雖被梅玄風冷眼盯了一眼，卻也從中窺見了陰寒霸道的逆經練法！`,
+          text: () => `你趁亂抓起那幾頁《九陰》殘篇疾退，雖被梅超風冷眼盯了一眼，卻也從中窺見了陰寒霸道的逆經練法！`,
           choices: [
             { text: '⏳ 歲月流轉，帶著殘篇南下「第二卷・射鳥正傳」', advanceEra: 2, flag: 'took_jiuyin_evil' },
             { text: '打開輿圖先在塞外或華山消化殘篇', openMap: true, flag: 'took_jiuyin_evil' }
@@ -942,49 +942,49 @@
           addEvent: '重訪因果：憑當年桃花暗號開啟牛家村密格，得《武穆遺書》線索。'
         },
         scene_revisit_mei_fight: {
-          text: () => `你勉力接下梅玄風數招，雖肩頭掛彩，卻也逼退了她的凌厲爪風。這座荒廢的酒館已無留戀之處。`,
+          text: () => `你勉力接下梅超風數招，雖肩頭掛彩，卻也逼退了她的凌厲爪風。這座荒廢的酒館已無留戀之處。`,
           choices: [
             { text: '趕往嘉興醉仙樓與群雄匯合', moveTo: 'jiaxing_inn' }
           ]
         },
         scene_inn_ally_talk: {
-          text: () => `席間相談甚歡，黃絨低聲告訴你，北丐「洪九公」此刻就在城西破廟，而各方高手也正朝「煙雨樓」聚集。`,
+          text: () => `席間相談甚歡，黃蓉低聲告訴你，北丐「洪七公」此刻就在城西破廟，而各方高手也正朝「煙雨樓」聚集。`,
           choices: [
-            { text: '前往城西破廟拜訪洪九公', moveTo: 'jiaxing_temple' },
+            { text: '前往城西破廟拜訪洪七公', moveTo: 'jiaxing_temple' },
             { text: '直接前往煙雨樓迎戰群雄', moveTo: 'yanyu_tower' },
             { text: '打開輿圖自行選擇地區', openMap: true }
           ]
         },
         scene_inn_test_ouyang: {
-          text: () => `歐陽客搖著摺扇冷笑：「閣下好眼力，不過這江南的水深得很，少管閒事為妙。」雙方眼神交鋒，互生忌憚。`,
+          text: () => `歐陽克搖著摺扇冷笑：「閣下好眼力，不過這江南的水深得很，少管閒事為妙。」雙方眼神交鋒，互生忌憚。`,
           choices: [
             { text: '回到樓上或前往煙雨樓', moveTo: 'yanyu_tower' },
             { text: '打開輿圖前往其他地區', openMap: true }
           ]
         },
         scene_temple_learn: {
-          text: () => `洪九公喝了一大口女兒紅，大笑著拍了你肩頭三下：「痛快！這『亢龍有悔』與『見龍在田』老叫化就傳你了！」你只覺掌風渾厚了數倍。`,
+          text: () => `洪七公喝了一大口女兒紅，大笑著拍了你肩頭三下：「痛快！這『亢龍有悔』與『見龍在田』老叫化就傳你了！」你只覺掌風渾厚了數倍。`,
           choices: [
             { text: '趕往嘉興煙雨樓支援群雄', moveTo: 'yanyu_tower' },
             { text: '打開輿圖探索東海桃花島或牛家村舊址', openMap: true }
           ],
-          addEvent: '正傳奇遇：城西破廟獲洪九公傳授降龍掌法。'
+          addEvent: '正傳奇遇：城西破廟獲洪七公傳授降龍掌法。'
         },
         scene_temple_advice: {
-          text: () => `洪九公點撥了幾句以柔化剛的拆招之法，令你受用無窮。`,
+          text: () => `洪七公點撥了幾句以柔化剛的拆招之法，令你受用無窮。`,
           choices: [
             { text: '打開輿圖前往煙雨樓或其他地區', openMap: true }
           ]
         },
         scene_peach_master: {
-          text: () => `黃藥士拂袖轉身，語氣淡然：「今日到此為止，若你日後在襄陽或終南山仍能守住本心，老夫倒願再會你一會。」`,
+          text: () => `黃藥師拂袖轉身，語氣淡然：「今日到此為止，若你日後在襄陽或終南山仍能守住本心，老夫倒願再會你一會。」`,
           choices: [
             { text: '乘船返回嘉興煙雨樓', moveTo: 'yanyu_tower' },
             { text: '打開輿圖選擇其他地區', openMap: true }
           ]
         },
         scene_yanyu_climax: {
-          text: () => `煙雨樓一戰塵埃落定，楊平身亡，歐陽峰遁走西域，郭青與黃絨也決意北上守衛大宋邊關。\n\n第二卷・正傳的風雲已近尾聲，十餘載後的「第三卷・射鳥後傳」正等著你！`,
+          text: () => `煙雨樓一戰塵埃落定，楊康身亡，歐陽鋒遁走西域，郭靖與黃蓉也決意北上守衛大宋邊關。\n\n第二卷・正傳的風雲已近尾聲，十餘載後的「第三卷・射鳥後傳」正等著你！`,
           choices: [
             { text: '⏳ 歲月流轉，步入「第三卷・射鳥後傳」（前往終南山與襄陽）', advanceEra: 3, flag: 'helped_yanyu' },
             { text: '先留在第二卷把桃花島或牛家村舊址走完', openMap: true, flag: 'helped_yanyu' }
@@ -992,19 +992,19 @@
           addEvent: '正傳高潮：經歷煙雨樓群雄大戰。'
         },
         scene_gumu_inside: {
-          text: () => `古墓密室寒玉床上寒氣逼人，你在小嵐女默許下調息一週天，內力愈發精純，並記下了幾式《玉女素心劍》的靈動劍訣。`,
+          text: () => `古墓密室寒玉床上寒氣逼人，你在小龍女默許下調息一週天，內力愈發精純，並記下了幾式《玉女素心劍》的靈動劍訣。`,
           choices: [
             { text: '留在寒玉床再參悟《玉女心經》內息（修為依悟性加成）', next: 'scene_gumu_inside', powerDelta: 9, hpDelta: 10, trainKey: 'train_gumu_jadebed' },
             { text: '前往深谷獨孤劍塚觀摩重劍', moveTo: 'sword_tomb' },
-            { text: '直奔襄陽城北門支援郭青夫婦', moveTo: 'xiangyang_gate' },
+            { text: '直奔襄陽城北門支援郭靖夫婦', moveTo: 'xiangyang_gate' },
             { text: '打開輿圖選擇其他地區', openMap: true }
           ],
           addSkill: { name: '玉女素心劍（精要）', type: '武學', realm: '略有小成' }
         },
         scene_sword_tomb_done: {
-          text: () => `激流中練劍令你筋骨與劍意同時蛻變！楊越收起玄鐵重劍，望向南方天際：「襄陽城那邊戰火正急，我們該動身了！」`,
+          text: () => `激流中練劍令你筋骨與劍意同時蛻變！楊過收起玄鐵重劍，望向南方天際：「襄陽城那邊戰火正急，我們該動身了！」`,
           choices: [
-            { text: '與楊越一同馳援襄陽城北門', moveTo: 'xiangyang_gate' },
+            { text: '與楊過一同馳援襄陽城北門', moveTo: 'xiangyang_gate' },
             { text: '打開輿圖先去絕情谷一趟', openMap: true }
           ]
         },
@@ -1016,12 +1016,12 @@
           ]
         },
         scene_xiangyang_win: {
-          text: () => `一聲震天巨響，金輪法皇被眾人聯手擊潰，高台之危解除，蒙古大軍鳴金退去！襄陽百姓歡聲雷動。\n\n戰後不久，天下群雄相約於「華山之巔」舉行第三次論劍，為這三代江湖畫下句點。`,
+          text: () => `一聲震天巨響，金輪法王被眾人聯手擊潰，高台之危解除，蒙古大軍鳴金退去！襄陽百姓歡聲雷動。\n\n戰後不久，天下群雄相約於「華山之巔」舉行第三次論劍，為這三代江湖畫下句點。`,
           choices: [
             { text: '登上華山之巔，參加第三次論劍（結算最終結局）', moveTo: 'huashan_final' },
             { text: '打開輿圖再巡視各地區', openMap: true }
           ],
-          addEvent: '後傳高潮：襄陽大戰告捷，成功解救郭湘並擊退金輪法皇。'
+          addEvent: '後傳高潮：襄陽大戰告捷，成功解救郭襄並擊退金輪法王。'
         }
       };
 
@@ -1067,7 +1067,7 @@
         maxHp: 100,
         silver: 15,
         locationId: 'niujia_tavern',
-        location: '臨安・牛家村曲四酒館',
+        location: '臨安・牛家村曲三酒館',
         currentChoices: [],
         history: [],
         bag: [
@@ -1329,7 +1329,7 @@
       }
 
       async function runAIStory(actionText, mode) {
-        const prompt = `你是繁體中文武俠文字RPG《射鳥風雲錄》的說書人，背景依時間順序橫跨射鳥前傳、正傳與後傳（所有人名皆改一字：郭青、黃絨、丘處玄、洪九公、黃藥士、歐陽峰、歐陽客、楊平、梅玄風、王重雲、曲四、楊越、小嵐女、李莫憂、金輪法皇、郭湘、一明、周伯達）。
+        const prompt = `你是繁體中文武俠文字RPG《射鳥風雲錄》的說書人，背景依時間順序橫跨射鳥前傳、正傳與後傳（主要人物：郭靖、黃蓉、丘處機、洪七公、黃藥師、歐陽鋒、歐陽克、楊康、梅超風、王重陽、曲三、楊過、小龍女、李莫愁、金輪法王、郭襄、一燈、周伯通）。
 主角：${state.gender}「${state.name}」，時代：${state.era}，當前地區：${state.location}，境界：${computeRealm(state.power)}（修為 ${state.power}、俠義 ${state.karma}、軍功 ${state.merit}）。
 已完成因果標記：${state.flags.join(', ') || '無'}。
 最近劇情：${state.history.slice(-2).map((h) => h.text).join('\n')}
